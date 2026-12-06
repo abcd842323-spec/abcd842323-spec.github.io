@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Good Morning Kids Tools — Index Report + Aaj Ka Naya Tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF9EC; --card:#FFFFFF; --card2:#FFF3D6; --ink:#1E2A26; --muted:#5B6B64; --line:#EADFC6;
+  --sun:#E85D04; --sun2:#FAA307; --teal:#0E7C61; --teal-bg:#E6F4EF; --red:#C0392B; --red-bg:#FDECEA;
+  --amber-bg:#FFF3D6; --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121A17; --card:#1C2622; --card2:#2A2416; --ink:#F2EFE6; --muted:#A8B5AE; --line:#33413B; --teal-bg:#17352D; --red-bg:#3A2220; --amber-bg:#2A2416; }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Nunito",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.15;margin:0}
+a{color:var(--teal);font-weight:700}
+.wrap{max-width:1060px;margin:0 auto;padding:20px 16px 48px}
+.hero{padding:28px 0 8px}
+.hero h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.02em}
+.hero h1 span{color:var(--sun)}
+.hero p{color:var(--muted);max-width:680px;font-size:17px;margin:10px 0 0}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:800}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.grid{display:grid;gap:14px}
+.grid4{grid-template-columns:repeat(4,1fr)} .grid3{grid-template-columns:repeat(3,1fr)} .grid2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.grid4,.grid3,.grid2{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.grid4,.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-size:17px}
+.big{font-size:34px;font-weight:800;font-family:"Baloo 2";line-height:1}
+.small{font-size:13px;color:var(--muted)}
+.section{margin-top:34px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.section-head h2{font-size:26px}
+.section-head p{margin:4px 0 0;color:var(--muted);max-width:640px}
+.pill{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--amber-bg);border:1px solid var(--line)}
+.status-ok{color:var(--teal)} .status-bad{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;padding:10px;border-bottom:2px solid var(--line);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-word}
+tr:last-child td{border-bottom:none}
+@media(max-width:640px){
+  table,thead,tbody,tr,td,th{display:block;width:100%}
+  thead{display:none}
+  tr{border-bottom:2px solid var(--line);padding:8px 4px}
+  td{border-bottom:none;padding:5px 8px}
+}
+.rank{font-family:"Baloo 2";font-weight:800;font-size:20px;color:var(--sun);white-space:nowrap}
+.tag{font-size:11px;font-weight:800;padding:3px 7px;border-radius:999px;background:var(--teal-bg);color:var(--teal);white-space:nowrap}
+.tag.warn{background:var(--red-bg);color:var(--red)}
+/* Converter */
+.converter{background:var(--ink);color:#FFF9EC;border-radius:22px;padding:22px;border:1px solid var(--line)}
+@media(prefers-color-scheme: dark){.converter{background:#0B100E}}
+.converter h2{color:#fff}.converter p{color:#D8D2BE}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{min-height:36px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-weight:700;cursor:pointer;font-family:inherit}
+.chip.active{background:var(--sun2);color:#1E2A26;border-color:var(--sun2)}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.cat{min-height:38px;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-weight:800;cursor:pointer;font-family:inherit}
+.cat.active{background:#fff;color:#1E2A26}
+.conv-row{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end}
+@media(max-width:640px){.conv-row{grid-template-columns:1fr} .swap{justify-self:center;transform:rotate(90deg)}}
+.conv-row label{font-size:13px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:#FFD166}
+.conv-row input,.conv-row select{width:100%;min-height:52px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;padding:10px 12px;font-size:18px;font-weight:700;font-family:inherit;margin-top:6px}
+.conv-row select{font-size:15px} .conv-row select option{color:#111}
+.swap{width:48px;height:48px;border-radius:50%;border:none;background:var(--sun);color:#fff;font-size:20px;cursor:pointer;margin-bottom:4px}
+.result{margin-top:16px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.3);border-radius:14px;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.result strong{font-size:22px}
+.copybtn{min-height:40px;padding:9px 14px;border-radius:10px;border:none;background:var(--teal);color:#fff;font-weight:800;cursor:pointer;font-family:inherit}
+.tools-list{display:flex;flex-wrap:wrap;gap:8px}
+.tools-list span{font-size:13px;font-weight:700;background:var(--card);border:1px solid var(--line);padding:7px 10px;border-radius:999px}
+.note{border-left:4px solid var(--sun2);background:var(--card2);padding:14px 16px;border-radius:0 14px 14px 0;font-size:14px}
+ul.clean{margin:8px 0;padding-left:18px} ul.clean li{margin:6px 0}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer a{font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="badge"><span class="dot"></span> 6 Dec 2026 • Search Console + Link Check + Research Report</div>
+    <h1>Google Index, Blog Tools<br/>aur <span>Aaj Ka Naya Tool</span></h1>
+    <p>Teeno sawalon ka ek page par jawab — index hua ya nahi, kaun se tools pehle se bane hue hain, log roz kaun se tools sabse zyada use karte hain, aur aaj ka naya tool jo abhi isi page par kaam karta hai.</p>
+  </header>
+
+  <!-- INDEX STATUS -->
+  <section class="section">
+    <div class="section-head"><div><h2>1. Google Index — sach ye hai</h2><p>Search Console me koi manual action ya security issue nahi hai. Indexing slow hai, blocked nahi.</p></div><span class="pill">Verified • 6 Dec 2026</span></div>
+    <div class="grid grid4">
+      <div class="card"><div class="small">INDEXED PAGES</div><div class="big status-bad">0</div><p class="small">Abhi bhi 0 — badla nahi hai. Ye Google ke process ka time hai.</p></div>
+      <div class="card"><div class="small">NOT INDEXED</div><div class="big">46</div><p class="small">35 Discovered – not indexed<br/>10 Redirect error<br/>1 Canonical wala</p></div>
+      <div class="card"><div class="small">SITEMAP</div><div class="big status-ok">Success</div><p class="small">61 pages discovered (pehle 57 the). Sitemap 22 Nov se pehle se submit tha — 6 Dec ko refresh kiya gaya.</p></div>
+      <div class="card"><div class="small">LAST 28 DAYS — PERFORMANCE REPORT</div><div class="big">3,500</div><p class="small">Clicks • 16,600 impressions (Search Console performance report, jaisa parent report me aaya).<br/><strong>Open question:</strong> Coverage report 0 indexed dikhata hai aur performance clicks dikhata hai — dono ek saath kaise, ye Search Console me dobara verify karna baaki hai.</p></div>
+    </div>
+    <div class="note" style="margin-top:14px"><strong>Redirect error wala validation 30 Nov se pending hai — 0 failed.</strong> Matlab kharab nahi hua, bas queue me hai. Agla step sirf wait karna hai; sitemap refresh ho chuka hai, isse Google ko pages dhoondhne me madad milegi.</div>
+  </section>
+
+  <!-- EXISTING TOOLS -->
+  <section class="section">
+    <div class="section-head"><div><h2>2. Jo tools pehle se bane hain — 33 live, 1 publish baaki</h2><p>Neeche 34 tools list hain (research ki authoritative list se). Inme se Gold Rate abhi built hai, published nahi hai. Blog ke root URL par live check me GitHub Pages 404 aaya tha (6 Dec 2026) — tools subpaths par hain, isiliye root 404 ko “sab khul raha hai” nahi mana gaya. Naye tools in 34 ke alawa honge.</p></div><span class="pill">34 Listed • 33 Live • 1 Pending</span></div>
+    <div class="card">
+      <h3 style="margin-bottom:8px">Finance &amp; Daily</h3>
+      <div class="tools-list"><span>Age Calculator</span><span>BMI / Calorie</span><span>EMI Calculator</span><span>FD Calculator</span><span>GST Calculator</span><span>Income Tax (India)</span><span>Percentage Calculator</span><span>QR Code Generator</span><span>Salary Calculator</span><span>SIP Calculator</span><span>Currency Converter</span><span>Weather — Aaj Ka Mausam</span><span style="background:var(--red-bg);color:var(--red);border-color:var(--red)">Gold Rate — built, publish baaki (LIVE NAHI)</span></div>
+      <h3 style="margin:16px 0 8px">Islamic &amp; Hindu Calendar</h3>
+      <div class="tools-list"><span>Namaz Times</span><span>Qibla Finder</span><span>Hijri Converter</span><span>Zakat Calculator</span><span>Ramadan Timetable</span><span>Rahu Kaal / Choghadiya</span><span>Aaj Ka Panchang</span><span>Hindu Festival Calendar</span><span>Daily Rashifal</span><span>Japa Mala Counter</span><span>Puja Samagri Checklist</span><span>Aarti / Chalisa Lyrics</span></div>
+      <h3 style="margin:16px 0 8px">Kids &amp; Family</h3>
+      <div class="tools-list"><span>Daily Kids Activity</span><span>Colouring Page Maker</span><span>Bilingual Flashcard Maker</span><span>Hindi Varnamala Tracing</span><span>Name Tracing Generator</span><span>Reward Chart Maker</span><span>Routine Chart Maker</span><span>6-Game Kids Learning Hub</span><span>Hindi Seekho App</span></div>
+    </div>
+  </section>
+
+  <!-- TODAY'S TOOL: UNIT CONVERTER -->
+  <section class="section" id="converter">
+    <div class="section-head"><div><h2>3. Aaj ka naya tool — Unit Converter</h2><p>Research me Rank #1. Roz ka kaam: khana banana, school homework, shopping, travel. Koi rate change nahi hota — 1 metre hamesha 100 cm. Hindi + English labels, type karte hi jawab.</p></div><span class="pill" style="background:var(--teal);color:#fff;border-color:var(--teal)">● LIVE — Abhi Use Karo</span></div>
+
+    <div class="converter">
+      <h2>Unit Converter — इकाई बदलें</h2>
+      <p>Ek tap presets — jo India me sabse zyada search hote hain:</p>
+      <div class="chips" id="presets"></div>
+      <div class="cats" id="cats"></div>
+      <div class="conv-row">
+        <div><label for="fromVal">From — यहाँ लिखें</label><input id="fromVal" type="number" inputmode="decimal" value="1" placeholder="0"><select id="fromUnit" aria-label="From unit"></select></div>
+        <button class="swap" id="swapBtn" aria-label="Swap units" title="Swap ⇄">⇄</button>
+        <div><label for="toVal">To — नतीजा</label><input id="toVal" type="text" readonly placeholder="—"><select id="toUnit" aria-label="To unit"></select></div>
+      </div>
+      <div class="result"><div><div style="font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#FFD166;font-weight:800">Result</div><strong id="resultText">1 kg = 2.2046 lb</strong></div><button class="copybtn" id="copyBtn">Copy Result</button></div>
+      <p style="font-size:13px;margin:12px 0 0">Koi internet, koi login nahi chahiye — saari calculation aapke phone/browser me hoti hai.</p>
+    </div>
+  </section>
+
+  <!-- TOP 10 -->
+  <section class="section">
+    <div class="section-head"><div><h2>4. Research: log roz kaun se tools use karte hain?</h2><p>Ranking do signals se bani hai — ToolPile Top 50 (May 2026, live verified 6 Dec 2026) aur Semrush traffic estimates (Oct 2026, Everstood). Jahan volume verify nahi hua, wahan saaf likha hai.</p></div></div>
+    <div class="card" style="padding:6px 6px">
+      <div>
+      <table>
+        <thead><tr><th>Rank</th><th>Tool</th><th>Demand Evidence</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td class="rank">1</td><td><strong>Unit Converter</strong><br/><span class="small">Length, weight, volume, temperature, area, speed, time, data</span></td><td>ToolPile #6 (verified live). Volume unverified — kai “Hot / most used” lists me core converter.</td><td><span class="tag">✓ Aaj ban gaya — upar hai</span></td></tr>
+          <tr><td class="rank">2</td><td><strong>Image Compressor &amp; Resizer (exact KB)</strong><br/><span class="small">Photo ko 20/50/100/200 KB tak chhota karo — form uploads ke liye</span></td><td>Sabse strong traffic: iLoveIMG 40.22M visits/mo, India 4.86M (Semrush, Oct 2026). ToolPile #2 aur #12. PDF+Image category kul 751.87M visits/mo; iLovePDF 303.35M/mo, India 18.28%.</td><td><span class="tag">Kal ka tool</span></td></tr>
+          <tr><td class="rank">3</td><td><strong>Password Generator</strong><br/><span class="small">Strong password + strength meter</span></td><td>ToolPile #4 (verified live). Toolora ka claim 2M+/mo searches — <em>site claim, unverified</em>.</td><td>Is hafte</td></tr>
+          <tr><td class="rank">4</td><td><strong>Pregnancy Due Date Calculator</strong><br/><span class="small">LMP se due date, week, trimester</span></td><td>CalcCrack claim 6M/mo — <em>single-site claim, unverified; site 6 Dec ko 503 paused tha</em>. Medical disclaimer zaroori.</td><td>Is hafte</td></tr>
+          <tr><td class="rank">5</td><td><strong>Word Counter</strong><br/><span class="small">Words, characters, reading time — type karte hi</span></td><td>ToolPile #5 (verified live). ToolCrate / WebToolify “most used”. Volume unverified.</td><td>Is hafte</td></tr>
+          <tr><td class="rank">6</td><td><strong>PPF Calculator</strong><br/><span class="small">15 saal maturity @ 7.1% p.a.</span></td><td>CalcCrack claim 500K/mo — <em>unverified</em>. Rate har quarter Govt set karta hai — update karna padega.</td><td>Baad me</td></tr>
+          <tr><td class="rank">7</td><td><strong>Date &amp; Day Finder</strong><br/><span class="small">Do dates ke beech din, din jodo/ghatao, weekday</span></td><td>Har jagah maujood tool; Google aksar seedha jawab de deta hai isliye click-through kam. Volume unverified.</td><td>Baad me</td></tr>
+          <tr><td class="rank">8</td><td><strong>Kids Height–Weight Growth Percentile</strong><br/><span class="small">IAP 2015 / WHO charts ke hisaab se</span></td><td>Volume nahi mila (unverified). NFHS-5: under-5 me 35.6% stunted (CalcDesk) — isiliye parents check karte hain. Disclaimer zaroori.</td><td>Baad me</td></tr>
+          <tr><td class="rank">9</td><td><strong>IFSC + Pincode Finder</strong></td><td>“ifsc code” 259K/mo (Ahrefs). Ek IFSC site ko 790.4K visits/mo, 93.7% India. <em>Caveat: 1,44,000+ IFSC codes static page me nahi aa sakte — free API par nirbhar rahega.</em></td><td>Baad me — API wala</td></tr>
+          <tr><td class="rank">10</td><td><strong>Sukanya Samriddhi (SSY) Calculator</strong><br/><span class="small">21 saal maturity @ 8.2% p.a. (Oct–Dec 2026)</span></td><td>Har Indian finance hub par listed. Volume unverified. Rate quarterly review hota hai.</td><td>Baad me</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+    <p class="small" style="margin-top:10px">Sources: <a href="https://toolpile.co/best-free-online-tools" target="_blank" rel="noopener">ToolPile Top 50</a> • <a href="https://everstood.com/collections/image-pdf-tools/" target="_blank" rel="noopener">Everstood — Image/PDF Tools (Semrush)</a> • <a href="https://everstood.com/teardowns/iloveimg" target="_blank" rel="noopener">Everstood — iLoveIMG</a> • <a href="https://ahrefs.com/websites/bankifsccode.com" target="_blank" rel="noopener">Ahrefs — bankifsccode.com</a> • <a href="https://calccrack.com/" target="_blank" rel="noopener">CalcCrack (claims, site paused)</a> • <a href="https://toolora.org/tools/password-generator" target="_blank" rel="noopener">Toolora (claim)</a></p>
+  </section>
+
+  <!-- ROADMAP + NOT POSSIBLE -->
+  <section class="section">
+    <div class="grid grid2">
+      <div class="card">
+        <h3>📅 Roz 1 Tool — Aage ka Plan</h3>
+        <ul class="clean">
+          <li><strong>Day 1 (aaj):</strong> Unit Converter — ✅ live, upar</li>
+          <li><strong>Day 2:</strong> Image Compressor &amp; Resizer (exact KB)</li>
+          <li><strong>Day 3:</strong> Password Generator + Strength Meter</li>
+          <li><strong>Day 4:</strong> Word Counter</li>
+          <li><strong>Day 5:</strong> Pregnancy Due Date Calculator (disclaimer ke saath)</li>
+          <li><strong>Day 6:</strong> Date &amp; Day Finder (+ countdown/stopwatch usi page par)</li>
+          <li><strong>Day 7:</strong> Screen-Time Calculator — age ke hisaab se WHO/AAP limit; Indian bacche 6–10 saal avg 3.8 ghante/day vs ≤2 ghante recommended (NFHS-5/NCPCR via CalcDesk)</li>
+        </ul>
+        <p class="small">PDF tools (Merge/Split/JPG→PDF) ki demand sabse zyada hai — iLovePDF 303.35M/mo — par wo ek din ka alag, bhaari project hai (pdf-lib/WASM), isiliye daily list se alag rakha hai.</p>
+      </div>
+      <div class="card">
+        <h3>🚫 Ye tools static page par nahi ban sakte</h3>
+        <ul class="clean">
+          <li><strong>Train PNR Status</strong> — IRCTC API key + CAPTCHA/login chahiye</li>
+          <li><strong>Fuel Price (aaj ka petrol/diesel)</strong> — roz badalta hai, live API chahiye; static page kal galat ho jayega</li>
+          <li><strong>Electricity Bill Calculator</strong> — 36 states, har ek ka alag tariff/slab/subsidy; generic wala galat hoga</li>
+          <li><strong>Image Background Remover</strong> — AI model/API chahiye, simple static page nahi</li>
+          <li><strong>Fastag / Challan / Voter ID / CIBIL</strong> — Govt/bureau login ya paid API, personal data — blog ko collect nahi karna chahiye</li>
+          <li><strong>Love / FLAMES Calculator</strong> — demand hai, par kids/family blog ke liye brand risk — nahi banayenge</li>
+        </ul>
+        <p class="small">Jahan problem aayegi wahan aap ho — IFSC jaisi API-wali cheez ya PPF/SSY rate change par bas bata dena, page update ho jayega.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Khule sawal (honest note):</strong> Exact search volumes lagbhag har tool ke liye publicly verify nahi hue — jo numbers upar hain wo ya toh third-party estimates hain (Semrush/Ahrefs) ya site ke apne claims, jaisa likha hai waisa hi samjhein. Blog ke root URL par GitHub Pages 404 aaya tha live check me (6 Dec 2026) — tools subpaths par hain, isiliye existing-tools list ko authoritative mana gaya.<br/><br/>
+    Aur sources: <a href="https://www.dailytools247.app/blogs/top-25-free-online-tools-2026" target="_blank" rel="noopener">DailyTools247 Top 25</a> • <a href="https://site.toolcrate-tools.workers.dev/" target="_blank" rel="noopener">ToolCrate</a> • <a href="https://webtoolify.in/" target="_blank" rel="noopener">WebToolify</a> • <a href="https://everstood.com/teardowns/ilovepdf" target="_blank" rel="noopener">Everstood — iLovePDF</a><br/>
+    Good Morning Kids • Report date: 6 Dec 2026
+  </footer>
+</div>
+
+<script>
+var DATA={
+  weight:{label:"Weight — वजन",units:{kg:["Kilogram (kg)",1],g:["Gram (g)",0.001],lb:["Pound (lb)",0.453592],oz:["Ounce (oz)",0.0283495],tonne:["Tonne",1000]},def:["kg","lb"]},
+  length:{label:"Length — लंबाई",units:{cm:["Centimetre (cm)",0.01],m:["Metre (m)",1],km:["Kilometre (km)",1000],mm:["Millimetre (mm)",0.001],inch:["Inch",0.0254],foot:["Foot / Feet",0.3048],yard:["Yard",0.9144],mile:["Mile",1609.344]},def:["cm","inch"]},
+  volume:{label:"Volume / Kitchen — मात्रा",units:{ml:["Millilitre (ml)",0.001],litre:["Litre (L)",1],cup:["Cup",0.236588],tbsp:["Tablespoon (tbsp)",0.0147868],tsp:["Teaspoon (tsp)",0.00492892],gallon:["Gallon (US)",3.78541]},def:["litre","ml"]},
+  temp:{label:"Temperature — तापमान",units:{C:["Celsius (°C)",0],F:["Fahrenheit (°F)",0],K:["Kelvin (K)",0]},def:["C","F"],temp:true},
+  area:{label:"Area — क्षेत्रफल",units:{sqm:["Sq Metre (m²)",1],sqcm:["Sq Centimetre (cm²)",0.0001],sqkm:["Sq Kilometre (km²)",1000000],sqft:["Sq Foot (ft²)",0.092903],acre:["Acre",4046.86],hectare:["Hectare",10000]},def:["sqm","sqft"]},
+  speed:{label:"Speed — गति",units:{kmh:["km/hour",1],mph:["mile/hour",1.60934],ms:["metre/second",3.6]},def:["kmh","mph"]},
+  time:{label:"Time — समय",units:{sec:["Second",1],min:["Minute",60],hour:["Hour",3600],day:["Day",86400],week:["Week",604800]},def:["hour","min"]},
+  data:{label:"Data Size — डेटा",units:{byte:["Byte",1],KB:["Kilobyte (KB)",1024],MB:["Megabyte (MB)",1048576],GB:["Gigabyte (GB)",1073741824],TB:["Terabyte (TB)",1099511627776]},def:["MB","GB"]}
+};
+var PRESETS=[["kg → Pound","weight","kg","lb"],["cm → Inch","length","cm","inch"],["Feet → cm","length","foot","cm"],["km → Mile","length","km","mile"],["°C → °F","temp","C","F"],["Litre → ml","volume","litre","ml"],["MB → GB","data","MB","GB"],["Cup → ml","volume","cup","ml"]];
+var curCat="weight";
+var catsEl=document.getElementById('cats'), presetsEl=document.getElementById('presets');
+var fromVal=document.getElementById('fromVal'), toVal=document.getElementById('toVal'), fromUnit=document.getElementById('fromUnit'), toUnit=document.getElementById('toUnit'), resultText=document.getElementById('resultText');
+Object.keys(DATA).forEach(function(k){
+  var b=document.createElement('button'); b.className='cat'+(k===curCat?' active':''); b.textContent=DATA[k].label; b.dataset.cat=k;
+  b.onclick=function(){ setCat(k); document.querySelectorAll('.cat').forEach(function(c){c.classList.toggle('active',c.dataset.cat===k)}); };
+  catsEl.appendChild(b);
+});
+PRESETS.forEach(function(p,i){
+  var b=document.createElement('button'); b.className='chip'+(i===0?' active':''); b.textContent=p[0];
+  b.onclick=function(){ document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active')}); b.classList.add('active'); setCat(p[1]); document.querySelectorAll('.cat').forEach(function(c){c.classList.toggle('active',c.dataset.cat===p[1])}); fromUnit.value=p[2]; toUnit.value=p[3]; convert(); };
+  presetsEl.appendChild(b);
+});
+function fillUnits(){
+  fromUnit.innerHTML=''; toUnit.innerHTML='';
+  Object.keys(DATA[curCat].units).forEach(function(u){ var o1=document.createElement('option'); o1.value=u; o1.textContent=DATA[curCat].units[u][0]; fromUnit.appendChild(o1); var o2=document.createElement('option'); o2.value=u; o2.textContent=DATA[curCat].units[u][0]; toUnit.appendChild(o2); });
+  fromUnit.value=DATA[curCat].def[0]; toUnit.value=DATA[curCat].def[1];
+}
+function setCat(k){ curCat=k; fillUnits(); convert(); }
+function fmt(n){ if(!isFinite(n)) return '—'; var a=Math.abs(n); var s = a>=1000|| (a>0&&a<0.0001) ? n.toPrecision(6) : (Math.round(n*10000)/10000).toString(); return s; }
+function toC(v,u){ if(u==='C') return v; if(u==='F') return (v-32)*5/9; return v-273.15; }
+function fromC(v,u){ if(u==='C') return v; if(u==='F') return v*9/5+32; return v+273.15; }
+function convert(){
+  var v=parseFloat(fromVal.value); if(isNaN(v)){ toVal.value=''; resultText.textContent='Number likhein…'; return; }
+  var f=fromUnit.value, t=toUnit.value, out;
+  if(DATA[curCat].temp){ out=fromC(toC(v,f),t); } else { out=v*DATA[curCat].units[f][1]/DATA[curCat].units[t][1]; }
+  toVal.value=fmt(out);
+  resultText.textContent=fmt(v)+' '+f+' = '+fmt(out)+' '+t;
+}
+fromVal.addEventListener('input',convert); fromUnit.addEventListener('change',convert); toUnit.addEventListener('change',convert);
+document.getElementById('swapBtn').onclick=function(){ var x=fromUnit.value; fromUnit.value=toUnit.value; toUnit.value=x; convert(); };
+document.getElementById('copyBtn').onclick=function(){ var btn=this; var txt=resultText.textContent; if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(function(){ btn.textContent='Copied ✓'; setTimeout(function(){btn.textContent='Copy Result'},1500); }); } };
+fillUnits(); fromUnit.value='kg'; toUnit.value='lb'; convert();
+</script>
+</body>
+</html>
