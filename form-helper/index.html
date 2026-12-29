@@ -28,6 +28,17 @@ ul{padding-left:20px;font-size:15px;line-height:1.7}
 .note{font-size:13px;color:#667;margin-top:8px;line-height:1.5}
 #msg{text-align:center;font-weight:700;color:#16a34a;min-height:22px;margin:8px 0}
 img#prev{max-width:100%;border-radius:10px;margin-top:10px;display:none}
+
+.easy{background:#fff7e6;border:3px solid #f59e0b;text-align:center}
+.easybtn{width:100%;font-size:24px;padding:22px 12px;margin:8px 0;border-radius:18px;color:#fff}
+.mic{background:#dc2626}.listen{background:#7c3aed}.startq{background:#16a34a}
+#wizard{display:none;background:#fff;border:3px solid #16a34a;border-radius:18px;padding:18px;margin-bottom:14px;text-align:center}
+#wizIcon{font-size:72px;line-height:1.1}
+#wizQ{font-size:26px;font-weight:800;margin:8px 0}
+#wizInput{font-size:22px;padding:16px;text-align:center;margin:10px 0}
+.wizRow{display:flex;gap:10px}.wizRow button{flex:1;font-size:20px;padding:18px 8px;border-radius:16px;color:#fff}
+#wizMsg{font-size:17px;font-weight:700;color:#b45309;min-height:24px;margin:8px 0}
+.copy{font-size:18px;padding:14px 18px}
 .footer{text-align:center;color:#889;font-size:13px;padding:10px}
 </style>
 </head>
@@ -35,6 +46,27 @@ img#prev{max-width:100%;border-radius:10px;margin-top:10px;display:none}
 <h1>📝 Form Bharne Wala Helper</h1>
 <p class="sub">Mahesh Kumar — Sonbhadra, UP<br>Profile ek baar bharo, har form me copy-paste karo</p>
 
+<div class="card easy">
+<h2 style="font-size:24px">😊 Asaan Tarika</h2>
+<p style="font-size:17px">Padhna nahi aata? Koi baat nahi!</p>
+<button class="easybtn mic" onclick="bolKarBharo()">🎤 Bol Kar Bharo</button>
+<button class="easybtn listen" onclick="sunoSteps()">🔊 Suno</button>
+<button class="easybtn startq" onclick="startWizard()">👉 Ek Ek Sawal</button>
+</div>
+<div id="wizard">
+<div id="wizIcon">👤</div>
+<div id="wizQ">Tumhara naam kya hai?</div>
+<input id="wizInput" type="text">
+<div id="wizMsg"></div>
+<div class="wizRow">
+<button class="mic" onclick="wizListen()">🎤 Bolo</button>
+<button class="listen" onclick="speak(wizSteps[wizIdx].q)">🔊 Suno</button>
+</div>
+<div class="wizRow" style="margin-top:10px">
+<button style="background:#64748b" onclick="wizBack()">⬅️ Peeche</button>
+<button style="background:#16a34a;font-size:24px" onclick="wizNext()">Agla ➡️</button>
+</div>
+</div>
 <div class="card safe">
 <h2>🔒 Tumhari jaankari surakshit hai</h2>
 <ul>
@@ -193,6 +225,77 @@ function resizePhoto(){
   img.onerror=function(){msg.textContent="⚠️ Photo khul nahi payi, dusri photo try karo."};
   img.src=URL.createObjectURL(file);
 }
+
+var wizSteps=[
+ {id:"naam",icon:"👤",q:"Tumhara pura naam kya hai?"},
+ {id:"phone",icon:"📱",q:"Tumhara mobile number bolo"},
+ {id:"pata",icon:"🏠",q:"Tumhara ghar ka pata bolo"},
+ {id:"jila",icon:"📍",q:"Tumhara jila kaun sa hai?"},
+ {id:"pin",icon:"✉️",q:"PIN code bolo"},
+ {id:"janm",icon:"🎂",q:"Janm tithi bolo, din mahina saal"},
+ {id:"category",icon:"🪪",q:"Category bolo, General, O B C, S C ya S T"},
+ {id:"shiksha",icon:"🎓",q:"Kitna padhe ho? Dasvi, barahvi ya graduate?"}
+];
+var wizIdx=0;
+function speak(t){
+  if(!("speechSynthesis" in window)){wizSay("Awaaz is phone me nahi chal rahi.");return}
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(t);u.lang="hi-IN";u.rate=0.92;
+  speechSynthesis.speak(u);
+}
+function wizSay(t){document.getElementById("wizMsg").textContent=t}
+function sunoSteps(){
+  speak("Namaste. Pehle laal button dabao aur bol kar apna naam, mobile number aur pata bharo. Fir profile save karo. Form kholo aur copy button daba kar paste karo. Ek sach yaad rakho. Captcha, O T P, paisa jama karna aur final submit tumhe khud karna hoga. Ye bot nahi kar sakta. Aadhaar aur PAN number yahan kabhi mat likho.");
+}
+function startWizard(){
+  wizIdx=0;document.getElementById("wizard").style.display="block";showWiz();
+  document.getElementById("wizard").scrollIntoView({behavior:"smooth"});
+}
+function showWiz(){
+  var st=wizSteps[wizIdx];
+  document.getElementById("wizIcon").textContent=st.icon;
+  document.getElementById("wizQ").textContent=st.q;
+  var f=document.getElementById("f_"+st.id);
+  document.getElementById("wizInput").value=f?f.value:"";
+  wizSay((wizIdx+1)+" / "+wizSteps.length);
+  speak(st.q);
+}
+function wizSave(){
+  var st=wizSteps[wizIdx],v=document.getElementById("wizInput").value.trim();
+  if(st.id==="phone"||st.id==="pin")v=v.replace(/[^0-9]/g,"");
+  var f=document.getElementById("f_"+st.id);if(f)f.value=v;
+  saveProfile();
+}
+function wizNext(){
+  wizSave();
+  if(wizIdx<wizSteps.length-1){wizIdx++;showWiz()}
+  else{
+    document.getElementById("wizIcon").textContent="✅";
+    document.getElementById("wizQ").textContent="Ho gaya! Profile save ho gayi.";
+    wizSay("Ab form me Copy dabao, Paste karo.");
+    speak("Ho gaya. Profile save ho gayi. Ab form kholo, copy button dabao aur paste karo. Captcha, O T P, paisa aur final submit tum khud karna.");
+  }
+}
+function wizBack(){wizSave();if(wizIdx>0){wizIdx--;showWiz()}}
+function getRec(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return null;
+  var r=new SR();r.lang="hi-IN";r.interimResults=false;r.maxAlternatives=1;return r;
+}
+function wizListen(){
+  var r=getRec();
+  if(!r){wizSay("🎤 Bolna is phone/browser me nahi chal raha. Chrome me kholo ya haath se likho.");speak("Bolna is phone me nahi chal raha. Chrome me kholo ya haath se likho.");return}
+  wizSay("🎤 Sun raha hoon... bolo");
+  r.onresult=function(e){
+    var t=e.results[0][0].transcript;
+    document.getElementById("wizInput").value=t;wizSave();
+    wizSay("✅ Sun liya: "+t+" — sahi hai to Agla dabao.");
+  };
+  r.onerror=function(){wizSay("⚠️ Awaaz nahi aayi. Mic ki ijazat do, fir dobara Bolo dabao.");};
+  r.start();
+}
+function bolKarBharo(){startWizard();setTimeout(wizListen,600)}
+
 buildFields();buildChecklist();
 </script>
 </body>
