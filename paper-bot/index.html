@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Trading Bot — Live Dashboard (Mahesh Kumar)</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f1420;color:#eef2f8;padding:14px;max-width:760px;margin:0 auto}
+  .banner{background:#b45309;color:#fff;border-radius:14px;padding:16px;text-align:center;margin-bottom:14px}
+  .banner .big{font-size:26px;font-weight:800;line-height:1.25}
+  .banner .small{font-size:15px;margin-top:6px}
+  h1{font-size:22px;margin:6px 0 2px}
+  .sub{color:#9fb0c9;font-size:14px;margin-bottom:12px}
+  .status{background:#182236;border:1px solid #2a3a5c;border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:14px}
+  .status b{color:#7ee2a8}
+  h2{font-size:19px;margin:20px 0 8px}
+  .note{color:#9fb0c9;font-size:14px;margin-bottom:10px;line-height:1.5}
+  .card{background:#182236;border:1px solid #2a3a5c;border-radius:14px;padding:14px;margin-bottom:12px}
+  .card.signal{border-color:#22c55e;border-width:2px}
+  .row1{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .coin{font-size:19px;font-weight:700}
+  .price{font-size:24px;font-weight:800}
+  .chg{font-size:16px;font-weight:700}
+  .up{color:#4ade80}.down{color:#f87171}
+  .meta{color:#9fb0c9;font-size:14px;margin-top:4px}
+  .verdict{margin-top:10px;font-size:16px;font-weight:700;padding:10px 12px;border-radius:10px;background:#101827}
+  .verdict.yes{color:#4ade80}.verdict.no{color:#fbbf24}
+  ul.checks{list-style:none;margin-top:10px;font-size:15px;line-height:1.55}
+  ul.checks li{padding:3px 0}
+  .tick{color:#4ade80;font-weight:800}.cross{color:#f87171;font-weight:800}
+  .detail{color:#9fb0c9;font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:15px;background:#182236;border-radius:12px;overflow:hidden}
+  th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #2a3a5c}
+  th{color:#9fb0c9;font-size:13px}
+  .journal{background:#182236;border:1px dashed #3b4f7a;border-radius:14px;padding:16px;font-size:16px;line-height:1.6}
+  .foot{color:#9fb0c9;font-size:13px;line-height:1.6;margin:22px 0 10px}
+  .err{color:#f87171;font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <div class="big">📄 PAPER MODE — real paisa nahi lag raha</div>
+  <div class="small">Ye sirf dekhne/seekhne ke liye hai. Koi real trade, order ya tip nahi hai. Profit ki koi guarantee nahi.</div>
+</div>
+
+<h1>🤖 Paper Trading Bot — Live Dashboard</h1>
+<div class="sub">Mahesh Kumar ka paper bot • Crypto data Binance public se live • Stock data roz shaam ko update</div>
+
+<div class="status" id="status">⏳ Data aa raha hai…</div>
+
+<h2>🪙 Crypto — LIVE price (Binance)</h2>
+<div class="note">Price har 60 second me khud update hota hai. Signal ki 5 shartein aakhri <b>pure din</b> ki candle par check hoti hain (aaj ki adhoori candle signal me nahi ginti) — bilkul bot wale hisaab se. 5/5 pass = paper signal, warna wajah ke saath "koi signal nahi".</div>
+<div id="coins"></div>
+
+<h2>📈 Stock (India) — aakhri report: 28 Dec 2026 ka data</h2>
+<div class="note">⚠️ Stock wala hissa <b>live nahi hai</b>. Ye 29 Dec 2026 subah chali asal report hai (data 28 Dec 2026, aakhri pura din). Stock data roz shaam ko bot run se update hota hai. Us din <b>koi paper signal nahi aaya tha</b>.</div>
+<table>
+  <tr><th>Stock</th><th>Close (₹)</th><th>Shartein</th><th>RSI</th></tr>
+  <tr><td>NIFTY 50</td><td>25,390.65</td><td>1/5</td><td>32.5</td></tr>
+  <tr><td>Reliance</td><td>1,230.40</td><td>0/5</td><td>10.0</td></tr>
+  <tr><td>TCS</td><td>2,492.40</td><td>0/5</td><td>29.7</td></tr>
+  <tr><td>HDFC Bank</td><td>857.55</td><td>2/5</td><td>41.5</td></tr>
+  <tr><td>Infosys</td><td>1,093.30</td><td>0/5</td><td>24.9</td></tr>
+  <tr><td>SBI</td><td>1,101.80</td><td>1/5</td><td>42.3</td></tr>
+  <tr><td>ITC</td><td>297.20</td><td>2/5</td><td>40.2</td></tr>
+  <tr><td>Bharti Airtel</td><td>1,946.40</td><td>0/5</td><td>27.6</td></tr>
+  <tr><td>L&amp;T</td><td>4,220.00</td><td>3/5</td><td>—</td></tr>
+  <tr><td>HUL</td><td>2,149.00</td><td>1/5</td><td>35.5</td></tr>
+</table>
+
+<h2>🧾 Paper Journal (paper trades ka record)</h2>
+<div class="journal">
+  Abhi <b>koi paper trade nahi</b> hai — stock aur crypto dono me abhi tak koi signal nahi aaya (29 Dec 2026 tak).<br>
+  Signal aane par paper trade yahan dikhega: entry, stop-loss, target aur baad me result (target laga ya stop).<br>
+  <span class="detail">Demo/fake trade yahan kabhi nahi dikhaya jayega.</span>
+</div>
+
+<div class="foot">
+  ⚠️ Trading me paisa doob sakta hai. India me crypto (VDA) profit par 30% tax + 1% TDS lagta hai, loss ka set-off nahi milta.
+  Ye dashboard koi tip/recommendation nahi hai. Pehle 4–8 hafte paper record, fir hi real paise par koi faisla.<br>
+  Data: Binance public API (data-api.binance.vision), bina account/key ke. Signal hisaab: SMA9/21 crossover + RSI 50–70 + volume 1.2x + close &gt; SMA50.
+</div>
+
+<script>
+"use strict";
+var HOST = "https://data-api.binance.vision";
+var COINS = [
+  ["BTCUSDT","Bitcoin"],["ETHUSDT","Ethereum"],["BNBUSDT","BNB"],["SOLUSDT","Solana"],
+  ["XRPUSDT","XRP"],["DOGEUSDT","Dogecoin"],["ADAUSDT","Cardano"],["TRXUSDT","TRON"]
+];
+var FAST=9, SLOW=21, TREND=50, RSI_P=14, ATR_P=14, VOL_MULT=1.2;
+
+function sma(v,p,i){ if(i+1<p) return null; var s=0; for(var j=i+1-p;j<=i;j++) s+=v[j]; return s/p; }
+function rsi(v,p,i){
+  if(i<p) return null; var g=0,l=0;
+  for(var j=i-p+1;j<=i;j++){ var d=v[j]-v[j-1]; if(d>0)g+=d; else l-=d; }
+  if(l===0) return 100;
+  return 100 - 100/(1+(g/p)/(l/p));
+}
+function atr(rows,p,i){
+  if(i<p) return null; var s=0;
+  for(var j=i-p+1;j<=i;j++){
+    var h=rows[j].high, lo=rows[j].low, pc=rows[j-1].close;
+    s += Math.max(h-lo, Math.abs(h-pc), Math.abs(lo-pc));
+  }
+  return s/p;
+}
+function fmt(x){
+  if(x>=100) return x.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+  if(x>=1) return x.toFixed(4);
+  return x.toFixed(6);
+}
+function analyse(rows){
+  var closes=rows.map(function(r){return r.close;});
+  var vols=rows.map(function(r){return r.volume;});
+  var i=rows.length-1;
+  var fast=sma(closes,FAST,i), slow=sma(closes,SLOW,i), trend=sma(closes,TREND,i);
+  var r=rsi(closes,RSI_P,i), a=atr(rows,ATR_P,i);
+  var volAvg=0; for(var j=i-19;j<i;j++) volAvg+=vols[j]; volAvg/=20;
+  var volRatio = volAvg ? vols[i]/volAvg : 0;
+  var crossed=false;
+  for(var k=i-2;k<=i;k++){
+    if(sma(closes,FAST,k-1)<=sma(closes,SLOW,k-1) && sma(closes,FAST,k)>sma(closes,SLOW,k)) crossed=true;
+  }
+  var checks=[
+    ["SMA9 > SMA21 (trend upar)", fast>slow, "SMA9 "+fmt(fast)+" vs SMA21 "+fmt(slow)],
+    ["Pichhle 3 din me crossover", crossed, crossed?"crossover hua":"naya crossover nahi"],
+    ["RSI 50–70", r>=50 && r<=70, "RSI "+r.toFixed(1)],
+    ["Volume 1.2x se zyada", volRatio>=VOL_MULT, "volume ratio "+volRatio.toFixed(2)+"x (20-din avg se)"],
+    ["Close > SMA50 (bada trend)", closes[i]>trend, "close "+fmt(closes[i])+" vs SMA50 "+fmt(trend)]
+  ];
+  var pass=checks.filter(function(c){return c[1];}).length;
+  var signal=null;
+  if(pass===5){
+    var entry=closes[i], stop=entry-1.5*a;
+    var qty=Math.min(10/(entry-stop), 1000/entry); // paper 1000 USDT, 1% risk
+    signal={entry:entry,stop:stop,target:entry+2*(entry-stop),qty:qty,
+            maxRisk:qty*(entry-stop)};
+  }
+  return {date:rows[i].date,close:closes[i],fast:fast,slow:slow,rsi:r,
+          checks:checks,pass:pass,signal:signal};
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+function fetchCoin(sym){
+  var kUrl=HOST+"/api/v3/klines?symbol="+sym+"&interval=1d&limit=200";
+  var tUrl=HOST+"/api/v3/ticker/24hr?symbol="+sym;
+  return Promise.all([
+    fetch(kUrl).then(function(r){return r.json();}),
+    fetch(tUrl).then(function(r){return r.json();})
+  ]).then(function(res){
+    var data=res[0], tick=res[1];
+    if(!Array.isArray(data)) throw new Error("data nahi mila");
+    var now=Date.now(), rows=[];
+    data.forEach(function(k){
+      if(k[6]>now) return; // aaj ki adhoori candle bahar
+      rows.push({date:new Date(k[0]).toISOString().slice(0,10),
+        open:+k[1],high:+k[2],low:+k[3],close:+k[4],volume:+k[5]});
+    });
+    return {rows:rows, tick:tick};
+  });
+}
+
+function render(results){
+  var html="", signals=0;
+  results.forEach(function(res,idx){
+    var sym=COINS[idx][0], name=COINS[idx][1];
+    if(res.error){
+      html+='<div class="card"><div class="coin">'+esc(name)+' ('+sym+')</div>'+
+            '<div class="verdict no">⚠️ Data nahi aaya — '+esc(res.error)+'. Agle minute fir try hoga.</div></div>';
+      return;
+    }
+    var a=analyse(res.rows);
+    var last=+res.tick.lastPrice, chg=+res.tick.priceChangePercent;
+    var chgCls=chg>=0?"up":"down", arrow=chg>=0?"▲":"▼";
+    if(a.signal) signals++;
+    html+='<div class="card'+(a.signal?" signal":"")+'">';
+    html+='<div class="row1"><span class="coin">'+esc(name)+' <span class="detail">'+sym+'</span></span>'+
+          '<span><span class="price">'+fmt(last)+'</span> USDT '+
+          '<span class="chg '+chgCls+'">'+arrow+" "+Math.abs(chg).toFixed(2)+'% (24h)</span></span></div>';
+    html+='<div class="meta">Signal hisaab aakhri pure din ('+a.date+') par • SMA9 '+fmt(a.fast)+
+          ' • SMA21 '+fmt(a.slow)+' • RSI '+a.rsi.toFixed(1)+'</div>';
+    if(a.signal){
+      html+='<div class="verdict yes">✅ PAPER SIGNAL (5/5) — Entry '+fmt(a.signal.entry)+
+            ' • Stop-loss '+fmt(a.signal.stop)+' • Target '+fmt(a.signal.target)+
+            ' • Paper qty '+a.signal.qty.toFixed(6)+' • Max paper risk '+a.signal.maxRisk.toFixed(2)+' USDT</div>';
+    }else{
+      html+='<div class="verdict no">⏸️ Koi signal nahi — '+a.pass+'/5 shartein pass. Bot ruk kar dekh raha hai, guess nahi kar raha.</div>';
+    }
+    html+='<ul class="checks">';
+    a.checks.forEach(function(c){
+      html+='<li><span class="'+(c[1]?"tick":"cross")+'">'+(c[1]?"✓":"✗")+'</span> '+esc(c[0])+
+            ' <span class="detail">— '+esc(c[2])+'</span></li>';
+    });
+    html+='</ul></div>';
+  });
+  document.getElementById("coins").innerHTML=html;
+  var now=new Date();
+  var time=now.toLocaleTimeString("en-IN",{hour12:true,timeZone:"Asia/Kolkata"});
+  document.getElementById("status").innerHTML=
+    "🟢 <b>LIVE</b> — aakhri update: <b>"+time+" IST</b> • Agla update 60 second me • "+
+    (signals>0 ? "<b>"+signals+" paper signal</b> abhi hai" : "Abhi <b>koi paper signal nahi</b> hai")+
+    " • PAPER MODE, real paisa nahi lag raha";
+}
+
+function refresh(){
+  var jobs=COINS.map(function(c){
+    return fetchCoin(c[0]).catch(function(e){return {error:e.message||"network error"};});
+  });
+  Promise.all(jobs).then(render).catch(function(e){
+    document.getElementById("status").innerHTML='<span class="err">⚠️ Data nahi aaya ('+esc(e.message)+'). Internet check karo, 60 second me fir try hoga.</span>';
+  });
+}
+refresh();
+setInterval(refresh,60000);
+</script>
+</body>
+</html>
