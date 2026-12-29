@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yojna Sahayak — Mahesh Kumar</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,Arial,sans-serif;background:#f4f6fb;color:#17203a;padding:14px;max-width:640px;margin:0 auto}
+h1{font-size:26px;text-align:center;margin:10px 0 4px}.sub{text-align:center;color:#556;font-size:15px;margin-bottom:14px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.warn{background:#ffe8e8;border:3px solid #dc2626}.warn h2{color:#b91c1c;font-size:20px}
+.warn li{font-size:17px;line-height:1.6;margin-left:20px;font-weight:600}
+button{border:none;border-radius:14px;padding:14px 16px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.bigbtn{width:100%;font-size:23px;padding:20px 10px;margin:7px 0;color:#fff;border-radius:18px}
+.mic{background:#dc2626}.listen{background:#7c3aed}.startq{background:#16a34a}.wa{background:#128c4a}
+#search{width:100%;padding:16px;font-size:19px;border:2px solid #c9d2e8;border-radius:14px;margin:8px 0}
+.scheme{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.scheme .ic{font-size:52px}.scheme h2{font-size:22px;display:inline;vertical-align:middle}
+.fayda{background:#e8f7ec;border-radius:10px;padding:10px;font-size:17px;font-weight:700;margin:8px 0}
+.scheme p,.scheme li{font-size:16px;line-height:1.55}.scheme ul,.scheme ol{margin:6px 0 6px 22px}
+.row{display:flex;gap:8px;margin-top:10px}.row a,.row button{flex:1;text-align:center}
+.official{background:#2563eb;color:#fff;text-decoration:none;padding:15px 8px;border-radius:14px;font-weight:700;font-size:16px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.copy{background:#f59e0b;color:#fff}.speak{background:#7c3aed;color:#fff}
+#wizard{display:none;background:#fff;border:3px solid #16a34a;border-radius:18px;padding:18px;margin-bottom:14px;text-align:center}
+#wizIcon{font-size:72px}#wizQ{font-size:26px;font-weight:800;margin:8px 0}
+.opt{width:100%;font-size:21px;padding:18px;margin:6px 0;background:#eef4ff;color:#17203a;border:2px solid #2563eb}
+.note{font-size:14px;color:#556;line-height:1.6}.footer{text-align:center;color:#778;font-size:13px;padding:12px;line-height:1.6}
+#msg{text-align:center;font-weight:700;color:#b45309;min-height:24px;font-size:17px}
+</style></head><body>
+<h1>🏛️ Yojna Sahayak</h1>
+<p class="sub">Mahesh Kumar — Sonbhadra, UP<br>Sarkari yojna ki sahi jaankari, asaan bhasha me</p>
+
+<div class="card warn"><h2>⚠️ Pehle ye sun lo — dhokha se bacho</h2>
+<ul>
+<li>OTP kisi ko mat do. Hum OTP kabhi nahi mangte.</li>
+<li>Hum aapke documents ya photo nahi mangte, apne paas nahi rakhte.</li>
+<li>Sarkari site par login aur form submit aap khud karoge.</li>
+<li>Yojna dilane ke naam par koi paisa mange to wo dhokha hai.</li>
+</ul>
+<button class="bigbtn listen" onclick="speakWarn()">🔊 Ye baat awaaz me suno</button></div>
+
+<div class="card">
+<button class="bigbtn startq" onclick="startWiz()">👉 Mere liye kaun si yojna hai?</button>
+<button class="bigbtn mic" onclick="voiceSearch()">🎤 Bol kar yojna dhundo</button>
+<input id="search" placeholder="🔍 Yojna ka naam likho — kisan, pension, gas..." oninput="render()">
+<div id="msg"></div>
+</div>
+
+<div id="wizard"><div id="wizIcon">❓</div><div id="wizQ"></div><div id="wizOpts"></div></div>
+<div id="list"></div>
+
+<div class="card"><h2 style="font-size:20px">📝 Form bharne me madad chahiye?</h2>
+<p class="note" style="font-size:16px">Pehle apni jaankari Form Helper me rakho, fir form me copy-paste karo. Saath baith kar guide karne ki seva ₹50–₹200 hai. Yojna milegi ya nahi, ye sarkar tay karti hai — hum guarantee nahi dete. OTP aur documents WhatsApp par mat bhejo.</p>
+<a href="https://abcd842323-spec.github.io/form-helper/" style="text-decoration:none"><button class="bigbtn" style="background:#2563eb">📝 Form Helper kholo</button></a>
+<a href="https://wa.me/918543083014?text=Namaste%2C%20mujhe%20yojna%20form%20bharne%20me%20madad%20chahiye.%20OTP%20ya%20document%20nahi%20bhejunga." style="text-decoration:none"><button class="bigbtn wa">💬 WhatsApp par baat karo (chat only)</button></a>
+</div>
+<p class="footer">Ye sarkari website nahi hai. Ye Mahesh Kumar ki jaankari-madad page hai.<br>
+Yojna ke niyam aur rakam badal sakte hain — form bharne se pehle official .gov.in site par pakka kar lo.<br>
+Ladli Behna yojna UP me nahi hai, wo dusre rajya ki hai — isliye yahan nahi di.</p>
+
+<script>
+const SCHEMES=[{"icon": "🌾", "name": "PM Kisan Samman Nidhi", "kw": "kisan kheti paisa pm kisan", "tags": ["kisan", "aaykam"], "who": "Jiske naam kheti ki zameen hai, wo kisan parivaar", "benefit": "Saal me ₹6,000 — ₹2,000 ki 3 kist, seedha bank me", "docs": ["Aadhaar card", "Bank passbook (Aadhaar se juda)", "Khatauni / zameen ka kagaz", "Mobile number"], "steps": ["Official site kholo, New Farmer Registration dabao", "Apna Aadhaar aur mobile khud dalo, OTP khud dalo — kisi ko mat batao", "Bank aur zameen ki jaankari bharo", "e-KYC pura karo, nahi to paisa rukega"], "link": "https://pmkisan.gov.in/"}, {"icon": "🏥", "name": "Ayushman Card (PM-JAY)", "kw": "ayushman ilaj hospital bimar card sehat", "tags": ["aaykam", "buzurg", "mahila"], "who": "Garib parivaar jinka naam list me hai; 70 saal se upar sabko", "benefit": "Saal me ₹5 lakh tak muft ilaj, bade hospital me bina paisa diye", "docs": ["Aadhaar card", "Ration card", "Mobile number"], "steps": ["Official site par apna mobile khud dalo, OTP khud dalo", "Naam list me hai ya nahi dekho", "Aadhaar se pehchan puri karo", "Card download karke rakho"], "link": "https://beneficiary.nha.gov.in/"}, {"icon": "🏠", "name": "PM Awas Yojana Gramin", "kw": "awas ghar makan pm awas", "tags": ["aaykam", "mahila"], "who": "Gaon me jinke paas pakka ghar nahi hai, garib parivaar", "benefit": "Ghar banane ke liye sarkari madad (rakam ilaake ke hisab se, list me naam aane par)", "docs": ["Aadhaar card", "Bank passbook", "Ration card / parivaar ki jaankari", "Zameen ka kagaz (agar hai)"], "steps": ["Pehle gram panchayat / block me pata karo list me naam hai ya nahi", "Survey me naam aana zaroori hai", "Naam aaye to bank aur Aadhaar ki jaankari do", "Paisa kist me bank me aata hai"], "link": "https://pmayg.nic.in/"}, {"icon": "🔥", "name": "Ujjwala Gas Yojana", "kw": "ujjwala gas cylinder chulha", "tags": ["mahila", "aaykam"], "who": "Garib ghar ki mahila, jinke ghar gas connection nahi hai", "benefit": "Muft gas connection, pehla cylinder aur chulha bhi madad me; refill par chhoot", "docs": ["Mahila ka Aadhaar card", "Bank passbook", "Ration card", "Photo"], "steps": ["Paas ki gas agency par jao ya official site kholo", "Form me mahila ke naam se jaankari bharo", "Kagaz agency me dikhao, OTP khud dalo", "Connection mahila ke naam milega"], "link": "https://www.pmuy.gov.in/"}, {"icon": "👧", "name": "Kanya Sumangala (UP)", "kw": "kanya beti ladki sumangala", "tags": ["mahila", "bachcha"], "who": "UP me beti wale parivaar, saal ki aay ₹3 lakh tak, zyada se zyada 2 beti", "benefit": "Beti ke janm se padhai tak kul ₹25,000, 6 hisso me maa ke bank me", "docs": ["Beti ka janm praman patra", "Maa ka Aadhaar aur bank passbook", "Aay praman patra", "Ration card / niwas praman"], "steps": ["Official site par Citizen Service Portal kholo", "Mobile se register khud karo, OTP khud dalo", "Beti ki jaankari aur kagaz khud upload karo", "Har hisse ke liye samay par naya form bharna hota hai"], "link": "https://mksy.up.gov.in/"}, {"icon": "👵", "name": "Vridha Pension (UP)", "kw": "vridha buddha pension buzurg", "tags": ["buzurg", "aaykam"], "who": "UP me 60 saal se upar ke buzurg, aay seema ke andar", "benefit": "₹1,000 har mahina, 3 mahine ka ₹3,000 ek saath bank me", "docs": ["Aadhaar card", "Bank passbook", "Aay praman patra", "Photo", "Umar ka praman"], "steps": ["Official pension site kholo, Vridha Pension chuno", "Form khud bharo, kagaz khud upload karo", "Registration number likh kar rakho", "Jaach ke baad paisa bank me aayega"], "link": "https://sspy-up.gov.in/"}, {"icon": "👩", "name": "Mahila / Vidhwa Pension (UP)", "kw": "vidhwa mahila pension nirashrit", "tags": ["mahila", "aaykam"], "who": "UP ki mahila jinke pati nahi rahe, umar 18 saal se upar, parivaar aay ₹2 lakh tak", "benefit": "₹1,000 har mahina bank me", "docs": ["Aadhaar card", "Bank passbook", "Pati ka mrityu praman patra", "Aay praman patra", "Photo"], "steps": ["Official pension site kholo, Mahila Pension chuno", "Form khud bharo, kagaz khud upload karo", "Registration number rakho", "Har saal jaach hoti hai, dhyan rakho"], "link": "https://sspy-up.gov.in/"}, {"icon": "♿", "name": "Divyang Pension (UP)", "kw": "divyang viklang pension", "tags": ["aaykam"], "who": "UP me 18 saal se upar, 40% ya zyada divyangta wale, aay seema ke andar", "benefit": "₹1,000 har mahina bank me", "docs": ["Aadhaar card", "Bank passbook", "Divyang praman patra (40% ya zyada)", "Aay praman patra", "Photo"], "steps": ["Official pension site kholo, Divyang Pension chuno", "Form khud bharo, kagaz khud upload karo", "Registration number rakho", "Jaach ke baad paisa bank me"], "link": "https://sspy-up.gov.in/"}, {"icon": "🍚", "name": "Ration Card (UP)", "kw": "ration card anaaj gehu chawal", "tags": ["aaykam", "mahila"], "who": "Garib parivaar jinhe sasta anaaj chahiye", "benefit": "Har mahina sasta / muft anaaj ration dukaan se", "docs": ["Sabke Aadhaar card", "Bank passbook", "Photo", "Pata praman"], "steps": ["UP khadya vibhag ki official site par naya ration card form kholo", "Parivaar ke sab sadasya ki jaankari bharo", "Kagaz khud upload karo", "Jaach ke baad card banta hai, naam suchi me dekho"], "link": "https://fcs.up.gov.in/"}, {"icon": "🛠️", "name": "PM Vishwakarma", "kw": "vishwakarma karigar mistri lohar badhai nai darzi", "tags": ["kaam"], "who": "Haath ke karigar — lohar, badhai, nai, darzi, kumhar jaise 18 kaam wale", "benefit": "Prashikshan, auzaar ke liye madad aur kam byaaj par loan ka mauka", "docs": ["Aadhaar card", "Bank passbook", "Mobile number", "Kaam ki jaankari"], "steps": ["Official site kholo ya paas ke CSC par jao", "Aadhaar se pehchan khud karo, OTP khud dalo", "Apna kaam chuno, form bharo", "Jaach ke baad praman patra milta hai"], "link": "https://pmvishwakarma.gov.in/"}, {"icon": "💰", "name": "Mudra Loan (chhota business)", "kw": "mudra loan dukaan business paisa udhar", "tags": ["kaam"], "who": "Chhoti dukaan ya kaam shuru/badhane wale", "benefit": "Bank se bina guarantee chhota loan (rakam bank ki jaach par, ye muft paisa nahi hai, wapas karna hota hai)", "docs": ["Aadhaar card", "PAN card", "Bank passbook", "Dukaan/kaam ka praman", "Photo"], "steps": ["Apne bank me jao ya Jan Samarth official site kholo", "Loan ke liye form bharo", "Bank jaach karega, paisa milega ya nahi bank tay karega", "Koi beech wala paisa mange to dhokha hai"], "link": "https://www.jansamarth.in/"}, {"icon": "👧", "name": "Sukanya Samriddhi (beti bachat)", "kw": "sukanya beti bachat khata", "tags": ["bachcha", "mahila"], "who": "10 saal se chhoti beti ke maa-baap", "benefit": "Beti ke naam bachat khata, achha byaaj, padhai-shaadi ke kaam aayega", "docs": ["Beti ka janm praman patra", "Maa/baap ka Aadhaar aur PAN", "Photo"], "steps": ["Post office ya bank me jao", "Sukanya khata form bharo", "Saal me kam se kam ₹250 jama karo", "Ye bachat hai, sarkar muft paisa nahi deti"], "link": "https://www.indiapost.gov.in/"}, {"icon": "🏦", "name": "Jan Dhan Khata", "kw": "jan dhan bank khata zero balance", "tags": ["aaykam", "mahila", "kaam"], "who": "Jinka bank khata nahi hai", "benefit": "Zero balance bank khata, RuPay card, sarkari paisa seedha khate me", "docs": ["Aadhaar card", "Photo", "Mobile number"], "steps": ["Paas ke bank me jao", "Jan Dhan khata form bharo", "Aadhaar se pehchan khud karo", "Card aur passbook sambhal kar rakho"], "link": "https://pmjdy.gov.in/"}, {"icon": "🧑‍🏭", "name": "e-Shram Card (mazdoor)", "kw": "eshram mazdoor shramik card", "tags": ["kaam", "aaykam"], "who": "Mazdoor, thela, mistri, ghar kaam, khet mazdoor jaise asangathit kaam wale", "benefit": "Shramik pehchan card, durghatna bima aur yojnaon ki jaankari ka fayda", "docs": ["Aadhaar card", "Bank passbook", "Mobile number (Aadhaar se juda)"], "steps": ["Official site kholo, register dabao", "Aadhaar aur mobile khud dalo, OTP khud dalo — kisi ko mat batao", "Kaam ki jaankari bharo", "Card download karke rakho"], "link": "https://eshram.gov.in/"}, {"icon": "☀️", "name": "PM Surya Ghar (solar)", "kw": "surya ghar solar chhat bijli panel", "tags": ["kaam"], "who": "Apni chhat wale ghar, bijli bill kam karna hai", "benefit": "Chhat par solar lagane me sarkari chhoot (rakam panel ke size par)", "docs": ["Bijli bill", "Aadhaar card", "Bank passbook", "Chhat ki photo"], "steps": ["Official site par register khud karo, OTP khud dalo", "Bijli company aur vendor chuno", "Pehle apna paisa lagta hai, chhoot baad me bank me aati hai", "Bina jaanche kisi ko advance mat do"], "link": "https://pmsuryaghar.gov.in/"}];
+let filterTags=null;
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';u.rate=.92;speechSynthesis.speak(u);}catch(e){}}
+function speakWarn(){speak("Dhyan se suno. OTP kisi ko mat do. Hum OTP kabhi nahi mangte. Hum aapke documents ya photo nahi mangte. Sarkari site par login aur form submit aap khud karoge. Yojna dilane ke naam par koi paisa mange to wo dhokha hai.");}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function render(){
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ let items=SCHEMES.filter(s=>{
+   if(filterTags && !filterTags.some(t=>s.tags.includes(t)))return false;
+   if(q && !(s.name.toLowerCase()+' '+s.kw).includes(q))return false;
+   return true;});
+ document.getElementById('list').innerHTML=items.length?items.map(s=>{
+  const i=SCHEMES.indexOf(s);
+  return `<div class="scheme"><span class="ic">${s.icon}</span> <h2>${esc(s.name)}</h2>
+  <div class="fayda">🎁 Fayda: ${esc(s.benefit)}</div>
+  <p><b>👤 Kisko milega:</b> ${esc(s.who)}</p>
+  <p style="margin-top:8px"><b>📄 Documents ready rakho (hume mat bhejo):</b></p>
+  <ul>${s.docs.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>
+  <p><b>👣 Form ke step:</b></p><ol>${s.steps.map(d=>`<li>${esc(d)}</li>`).join('')}</ol>
+  <div class="row"><a class="official" href="${s.link}" target="_blank" rel="noopener">🌐 Official site kholo</a>
+  <button class="speak" onclick="speakScheme(${i})">🔊 Suno</button>
+  <button class="copy" onclick="copyName(${i})">📋 Naam copy</button></div></div>`;}).join('')
+ :'<div class="card"><p style="font-size:18px">Koi yojna nahi mili. Dusra naam bolo, jaise — kisan, pension, gas, beti.</p></div>';
+}
+function speakScheme(i){const s=SCHEMES[i];speak(s.name+". Fayda: "+s.benefit+". Kisko milega: "+s.who+". Documents ready rakho: "+s.docs.join(", ")+". Documents hume mat bhejo. Form official site par khud bharo, OTP khud dalo.");}
+function copyName(i){navigator.clipboard&&navigator.clipboard.writeText(SCHEMES[i].name);document.getElementById('msg').textContent='✅ Naam copy ho gaya: '+SCHEMES[i].name;}
+function voiceSearch(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){document.getElementById('msg').textContent='Is phone me bolna nahi chal raha. Chrome me kholo ya naam likho.';speak('Is phone me bolna nahi chal raha. Chrome me kholo.');return;}
+ const r=new SR();r.lang='hi-IN';document.getElementById('msg').textContent='🎤 Bolo — kisan, pension, gas, beti...';
+ r.onresult=e=>{const t=e.results[0][0].transcript.toLowerCase();document.getElementById('search').value=t;filterTags=null;render();
+   document.getElementById('msg').textContent='Aapne bola: '+t;};
+ r.onerror=()=>{document.getElementById('msg').textContent='Awaaz samajh nahi aayi, fir bolo ya naam likho.';};
+ r.start();
+}
+const QS=[
+ {icon:'🎂',q:'Umar kitni hai?',opts:[['👧 Bachcha / beti hai','bachcha'],['🧑 Jawan umar hai','jawan'],['👵 60 saal se upar','buzurg']]},
+ {icon:'👤',q:'Mahila hain ya purush?',opts:[['👩 Mahila','mahila'],['👨 Purush','purush']]},
+ {icon:'🌾',q:'Kheti ya mazdoori ka kaam hai?',opts:[['🌾 Kisan hoon','kisan'],['🛠️ Kaam / mazdoori / dukaan','kaam'],['🏠 Ghar par hoon','ghar']]},
+ {icon:'💵',q:'Ghar ki aay kaisi hai?',opts:[['💵 Aay kam hai','aaykam'],['💰 Aay theek hai','aaytheek']]}
+];
+let qi=0,answers=[];
+function startWiz(){qi=0;answers=[];document.getElementById('wizard').style.display='block';showQ();
+ document.getElementById('wizard').scrollIntoView({behavior:'smooth'});}
+function showQ(){const w=QS[qi];document.getElementById('wizIcon').textContent=w.icon;
+ document.getElementById('wizQ').textContent=w.q;speak(w.q);
+ document.getElementById('wizOpts').innerHTML=w.opts.map(o=>`<button class="opt" onclick="ans('${o[1]}')">${o[0]}</button>`).join('');}
+function ans(v){answers.push(v);qi++;
+ if(qi<QS.length){showQ();return;}
+ document.getElementById('wizard').style.display='none';
+ filterTags=answers.filter(a=>['bachcha','buzurg','mahila','kisan','kaam','aaykam'].includes(a));
+ if(!filterTags.length)filterTags=['aaykam'];
+ document.getElementById('search').value='';render();
+ document.getElementById('msg').textContent='👇 Ye yojna aapke kaam ki ho sakti hain. Pakka official site par hoga.';
+ speak('Ye yojna aapke kaam ki ho sakti hain. Neeche dekho. Pakka faisla sarkar karti hai, hum guarantee nahi dete.');
+ document.getElementById('list').scrollIntoView({behavior:'smooth'});}
+render();
+</script></body></html>
