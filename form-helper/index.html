@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Bharne Wala Helper — Mahesh Kumar</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,Arial,sans-serif;background:#f4f6fb;color:#17203a;padding:14px;max-width:640px;margin:0 auto}
+h1{font-size:24px;text-align:center;margin:10px 0 4px}
+.sub{text-align:center;color:#556;font-size:14px;margin-bottom:14px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.card h2{font-size:18px;margin-bottom:10px}
+.warn{background:#fff4e0;border:2px solid #f0a020}
+.safe{background:#e8f7ec;border:2px solid #2e9e52}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px;color:#445}
+.row{display:flex;gap:8px}
+input,select,textarea{flex:1;width:100%;padding:12px;border:1.5px solid #c9d2e8;border-radius:10px;font-size:16px;background:#fbfcff}
+button{border:none;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25);transition:transform .08s,box-shadow .08s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.copy{background:#2563eb;color:#fff;white-space:nowrap}
+.big{background:#16a34a;color:#fff;width:100%;font-size:17px;padding:15px;margin-top:12px}
+.blue{background:#2563eb;color:#fff;width:100%;margin-top:10px}
+.red{background:#dc2626;color:#fff;width:100%;margin-top:10px}
+ul{padding-left:20px;font-size:15px;line-height:1.7}
+.check{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eef;font-size:15px}
+.check input{width:22px;height:22px;flex:none}
+.note{font-size:13px;color:#667;margin-top:8px;line-height:1.5}
+#msg{text-align:center;font-weight:700;color:#16a34a;min-height:22px;margin:8px 0}
+img#prev{max-width:100%;border-radius:10px;margin-top:10px;display:none}
+.footer{text-align:center;color:#889;font-size:13px;padding:10px}
+</style>
+</head>
+<body>
+<h1>📝 Form Bharne Wala Helper</h1>
+<p class="sub">Mahesh Kumar — Sonbhadra, UP<br>Profile ek baar bharo, har form me copy-paste karo</p>
+
+<div class="card safe">
+<h2>🔒 Tumhari jaankari surakshit hai</h2>
+<ul>
+<li>Profile <b>sirf tumhare phone ke browser ke andar</b> save hoti hai.</li>
+<li>Ye page kahin kuch <b>bhejta nahi</b> hai — koi server nahi, koi login nahi.</li>
+<li><b>Aadhaar / PAN number yahan mat likho</b> — wo sirf asal form me khud bharna hai.</li>
+</ul>
+</div>
+
+<div class="card warn">
+<h2>⚠️ Sach pehle jaan lo</h2>
+<ul>
+<li><b>Captcha, OTP, payment aur final Submit tum khud karoge</b> — bot ye nahi kar sakta, aur karna bhi nahi chahiye.</li>
+<li>Galat form bharne se <b>naukri ja sakti hai</b> — Submit se pehle har cheez khud check karo.</li>
+<li>Form ka link bhejoge to Mahesh Kumar browser se form bharne me madad kar sakta hai, lekin <b>login aur OTP tum khud karoge</b>.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>👤 Meri Profile (ek baar bharo)</h2>
+<div id="fields"></div>
+<button class="big" onclick="saveProfile()">💾 Profile Save Karo</button>
+<div id="msg"></div>
+<button class="red" onclick="clearProfile()">🗑️ Saari Profile Mita Do</button>
+<p class="note">Har field ke saamne neela <b>Copy</b> button hai — form kholo, Copy dabao, wahan Paste kar do. Bas itna hi kaam bachega.</p>
+</div>
+
+<div class="card">
+<h2>📂 Document Checklist</h2>
+<p class="note">Form bharne se pehle ye sab phone me taiyaar rakho. Tick karte jao:</p>
+<div id="checklist"></div>
+</div>
+
+<div class="card">
+<h2>🖼️ Photo / Signature Chhota Karo</h2>
+<p class="note">Sarkari form me photo aksar 20–50 KB aur signature 10–20 KB manga jata hai. Photo chuno, size chuno, chhota karke download kar lo — ye bhi sirf phone ke andar hota hai, kahin upload nahi hota.</p>
+<label>Photo ya signature chuno</label>
+<input type="file" id="photo" accept="image/*">
+<label>Kitna chhota chahiye?</label>
+<select id="targetKB">
+<option value="20">20 KB tak (photo aam taur par)</option>
+<option value="50">50 KB tak</option>
+<option value="10">10 KB tak (signature aam taur par)</option>
+<option value="100">100 KB tak</option>
+</select>
+<button class="blue" onclick="resizePhoto()">✂️ Chhota Karo</button>
+<img id="prev" alt="Chhoti ki hui photo">
+<div id="photoMsg" class="note"></div>
+<a id="dl" style="display:none"><button class="big" type="button">⬇️ Download Karo</button></a>
+</div>
+
+<div class="card">
+<h2>✅ Form Bharne Ke Steps</h2>
+<ul>
+<li><b>1.</b> Pehle official website se notification padho — fees, umar, shiksha check karo.</li>
+<li><b>2.</b> Document checklist taiyaar karo, photo/signature size theek karo.</li>
+<li><b>3.</b> Form kholo, yahan se ek-ek field Copy karke Paste karo.</li>
+<li><b>4.</b> Captcha aur OTP khud bharo, fees khud jama karo.</li>
+<li><b>5.</b> Submit se pehle pura form dobara padho — naam, janm tithi, category.</li>
+<li><b>6.</b> Submit ke baad print/PDF save kar lo.</li>
+</ul>
+</div>
+
+<p class="footer">Mahesh Kumar • WhatsApp chat only: +91 8543083014<br>Form bharne me madad chahiye to link bhej do, login/OTP tum khud karoge.</p>
+
+<script>
+var FIELDS=[
+ ["naam","Pura Naam (Aadhaar wala)","text"],
+ ["pita","Pita Ka Naam","text"],
+ ["mata","Mata Ka Naam","text"],
+ ["janm","Janm Tithi (DD/MM/YYYY)","text"],
+ ["phone","Mobile Number","tel"],
+ ["gmail","Gmail / Email","email"],
+ ["pata","Pura Pata (Gaon/Mohalla, Post, Jila, PIN)","text"],
+ ["jila","Jila","text"],
+ ["pin","PIN Code","text"],
+ ["category","Category (Gen/OBC/SC/ST/EWS)","text"],
+ ["shiksha","Shiksha (10th/12th/Graduate)","text"],
+ ["board","Board / University","text"],
+ ["saal","Pass Hone Ka Saal","text"],
+ ["roll","10th Roll Number","text"],
+ ["marks","10th Marks / Percentage","text"]
+];
+var DOCS=["Passport size photo (20–50 KB)","Signature scan (10–20 KB)","Aadhaar card photo/PDF","10th marksheet","Category certificate (agar hai)","Domicile / Niwas praman patra","Bank passbook (agar manga jaye)","Mobile number chalu hai (OTP ke liye)","Gmail chalu hai (password yaad hai)"];
+var KEY="formHelperProfileV1", CKEY="formHelperChecklistV1";
+function buildFields(){
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+  var html="";
+  FIELDS.forEach(function(f){
+    var v=(saved[f[0]]||"").replace(/"/g,"&quot;");
+    html+='<label>'+f[1]+'</label><div class="row"><input id="f_'+f[0]+'" type="'+f[2]+'" value="'+v+'" placeholder="'+f[1]+'"><button class="copy" onclick="copyField(\''+f[0]+'\')">📋 Copy</button></div>';
+  });
+  document.getElementById("fields").innerHTML=html;
+}
+function saveProfile(){
+  var data={};
+  FIELDS.forEach(function(f){data[f[0]]=document.getElementById("f_"+f[0]).value.trim()});
+  localStorage.setItem(KEY,JSON.stringify(data));
+  showMsg("✅ Profile phone me save ho gayi!");
+}
+function clearProfile(){
+  if(!confirm("Saari profile mita dun?"))return;
+  localStorage.removeItem(KEY);buildFields();showMsg("🗑️ Profile mita di gayi.");
+}
+function copyField(id){
+  var el=document.getElementById("f_"+id);
+  if(!el.value.trim()){showMsg("⚠️ Pehle ye field bharo.");return}
+  el.select();el.setSelectionRange(0,99999);
+  function done(){showMsg("📋 Copy ho gaya — form me Paste karo!")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(el.value).then(done,function(){document.execCommand("copy");done()});
+  }else{document.execCommand("copy");done()}
+}
+function showMsg(t){document.getElementById("msg").textContent=t}
+function buildChecklist(){
+  var saved=[];
+  try{saved=JSON.parse(localStorage.getItem(CKEY)||"[]")}catch(e){}
+  var html="";
+  DOCS.forEach(function(d,i){
+    html+='<div class="check"><input type="checkbox" id="c_'+i+'" '+(saved[i]?"checked":"")+' onchange="saveChecklist()"><span>'+d+'</span></div>';
+  });
+  document.getElementById("checklist").innerHTML=html;
+}
+function saveChecklist(){
+  var arr=DOCS.map(function(_,i){return document.getElementById("c_"+i).checked});
+  localStorage.setItem(CKEY,JSON.stringify(arr));
+}
+function resizePhoto(){
+  var file=document.getElementById("photo").files[0];
+  var msg=document.getElementById("photoMsg");
+  if(!file){msg.textContent="⚠️ Pehle photo chuno.";return}
+  var target=parseInt(document.getElementById("targetKB").value,10)*1024;
+  var img=new Image();
+  img.onload=function(){
+    var w=img.width,h=img.height;
+    var maxDim=800;
+    if(w>maxDim||h>maxDim){var s=maxDim/Math.max(w,h);w=Math.round(w*s);h=Math.round(h*s)}
+    var quality=0.9,url="",tries=0;
+    function attempt(){
+      var c=document.createElement("canvas");c.width=w;c.height=h;
+      c.getContext("2d").drawImage(img,0,0,w,h);
+      url=c.toDataURL("image/jpeg",quality);
+      var bytes=Math.round((url.length-22)*3/4);
+      tries++;
+      if(bytes>target&&tries<25){
+        if(quality>0.35){quality-=0.08}else{w=Math.round(w*0.85);h=Math.round(h*0.85);quality=0.8}
+        attempt();return;
+      }
+      var prev=document.getElementById("prev");prev.src=url;prev.style.display="block";
+      var dl=document.getElementById("dl");dl.href=url;dl.download="photo-form.jpg";dl.style.display="block";
+      msg.textContent="✅ Taiyaar hai — lagbhag "+Math.max(1,Math.round(bytes/1024))+" KB, "+w+"×"+h+" px. Download karke form me lagao.";
+    }
+    attempt();
+  };
+  img.onerror=function(){msg.textContent="⚠️ Photo khul nahi payi, dusri photo try karo."};
+  img.src=URL.createObjectURL(file);
+}
+buildFields();buildChecklist();
+</script>
+</body>
+</html>
