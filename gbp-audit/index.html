@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Google Business Profile Audit — Mahesh Kumar</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;background:#f4f6fb;color:#14213d}
+.wrap{max-width:640px;margin:auto;padding:16px}h1{font-size:26px;line-height:1.25}
+.card{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+label{display:block;padding:12px;border:1px solid #dbe2f0;border-radius:12px;margin:8px 0;font-size:17px}
+input[type=checkbox]{width:22px;height:22px;vertical-align:-4px;margin-right:10px}
+button{width:100%;padding:16px;font-size:19px;font-weight:700;border:0;border-radius:14px;background:#1663ff;color:#fff;box-shadow:0 5px 0 #0b3d9e;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #0b3d9e}
+#result{font-size:18px;line-height:1.55}.small{color:#5a6b8a;font-size:14px}
+a.wa{display:block;text-align:center;background:#1faa55;color:#fff;text-decoration:none;padding:15px;border-radius:14px;font-weight:700;font-size:18px;box-shadow:0 5px 0 #11703a}
+</style></head><body><div class="wrap">
+<h1>Free Google Business Profile Audit</h1>
+<p>Apni dukaan/hotel/coaching ki Google listing khud check karo — 2 minute me score milega. Koi data kahin nahi jata, sab isi phone par hota hai.</p>
+<div class="card" id="checks"></div>
+<button onclick="score()">Mera Score Dekho</button>
+<div class="card" id="result" style="display:none"></div>
+<div class="card"><p><b>Score kam aaya?</b> Mahesh Kumar listing sudhaar deta hai — Google Business Profile setup ₹999 se, poora combo ₹4,999 se, 50% advance, kaam chat par. Ranking ya customer ki guarantee nahi, kaam saaf aur likhit me hoga.</p>
+<a class="wa" href="https://wa.me/918543083014?text=Namaste%2C%20meri%20Google%20listing%20ka%20free%20audit%20score%20kam%20aaya.%20Sudhaar%20ki%20detail%20bhejiye.">WhatsApp par baat karo (chat only, call nahi)</a>
+<p class="small">— Mahesh Kumar</p></div>
+</div>
+<script>
+var ITEMS=[
+"Google par dukaan ka naam search karne se listing dikhti hai",
+"Naam, pata aur mobile number bilkul sahi hai",
+"Khulne-band hone ka time sahi likha hai",
+"Category sahi chuni hai (jaise Hotel, Coaching, Computer Shop)",
+"10 se zyada saaf photo lagi hain (bahar, andar, kaam ki)",
+"Services/rooms/courses aur unki keemat likhi hai",
+"Customer review aaye hain aur jawab diya gaya hai",
+"Har hafte ek post/photo update hota hai",
+"WhatsApp number par chat ka button/link hai",
+"Maps par sahi jagah pin hai, raasta sahi dikhata hai"];
+var box=document.getElementById('checks');
+ITEMS.forEach(function(t,i){var l=document.createElement('label');
+l.innerHTML='<input type="checkbox" id="c'+i+'">'+t;box.appendChild(l);});
+function score(){var n=0,miss=[];
+ITEMS.forEach(function(t,i){if(document.getElementById('c'+i).checked)n++;else miss.push(t);});
+var r=document.getElementById('result');r.style.display='block';
+var msg=n>=8?'Listing mazboot hai. Ab har hafte post aur review jawab se aage badho.':
+n>=5?'Listing aadhi taiyaar hai. Neeche wali kamiya sudharne se customer ko bharosa badhega.':
+'Listing kamzor hai — customer Google par dekh kar bhi ruk nahi raha hoga. Pehle ye sudharo:';
+r.innerHTML='<b>Score: '+n+'/10</b><br>'+msg+(miss.length?'<ul>'+miss.map(function(m){return '<li>'+m+'</li>'}).join('')+'</ul>':'');
+r.scrollIntoView({behavior:'smooth'});}
+</script></body></html>
