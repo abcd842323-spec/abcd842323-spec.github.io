@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahesh Kumar Safe Bot — Sahi Jaankari, Surakshit Tarika</title>
+<meta name="description" content="Shaadi, hotel, form, yojna aur dukaan online setup ki sahi jaankari. OTP kabhi nahi manga jata.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f4f7f4;color:#172117}
+header{background:#14532d;color:#fff;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:26px}header p{margin:6px 0 0}
+main{max-width:680px;margin:0 auto;padding:14px}
+.chat{background:#fff;border-radius:16px;padding:14px;min-height:220px;box-shadow:0 2px 10px #0002}
+.msg{max-width:88%;padding:10px 13px;border-radius:14px;margin:8px 0;line-height:1.5;white-space:pre-line}
+.bot{background:#e8f5e9}.me{background:#dcf8c6;margin-left:auto}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+button{font-size:17px;padding:15px 10px;border:0;border-radius:14px;background:#16a34a;color:#fff;box-shadow:0 4px 0 #14532d;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #14532d}
+.rules{background:#fff7ed;border:2px solid #f59e0b;border-radius:16px;padding:14px;line-height:1.65}
+.rules h2{margin-top:0}
+a.wa{display:block;text-align:center;background:#128c4a;color:#fff;text-decoration:none;font-size:19px;font-weight:700;padding:16px;border-radius:14px;margin:14px 0;box-shadow:0 4px 0 #0b5c31}
+footer{text-align:center;padding:18px;color:#555}
+</style>
+</head>
+<body>
+<header><h1>🙏 Mahesh Kumar Safe Bot</h1><p>Sahi jaankari, surakshit tarika — bina OTP, bina jhootha vaada</p></header>
+<main>
+<div class="chat" id="chat" aria-live="polite"></div>
+<div class="menu">
+<button onclick="jawab('shaadi')">💒 Shaadi / Hotel</button>
+<button onclick="jawab('yojna')">🏛️ Sarkari Yojna</button>
+<button onclick="jawab('form')">📝 Form Bharna</button>
+<button onclick="jawab('dukaan')">🏪 Dukaan Online</button>
+<button onclick="jawab('rate')">💰 Rate Kya Hai</button>
+<button onclick="jawab('suraksha')">🛡️ Suraksha Niyam</button>
+</div>
+<a class="wa" href="https://wa.me/918543083014?text=Namaste%2C%20mujhe%20jaankari%20chahiye" target="_blank" rel="noopener">💬 WhatsApp par baat karo (chat only)</a>
+<section class="rules">
+<h2>📜 Bot ke pakke niyam</h2>
+<ol>
+<li><b>OTP kabhi nahi</b> — ye bot OTP, password, PIN kabhi nahi mangega. Jo mange, wo fraud hai.</li>
+<li><b>Document nahi leta</b> — Aadhaar/PAN ki photo yahan nahi bhejni. Document sirf sarkari site par aap khud dalenge.</li>
+<li><b>Paisa pehle nahi</b> — kaam aur rate likhit me tay hone ke baad hi advance, wo bhi 50% se zyada nahi.</li>
+<li><b>Jhootha vaada nahi</b> — naukri, paisa ya result ki guarantee koi nahi dega.</li>
+<li><b>Call nahi, chat hai</b> — baat WhatsApp chat par hogi, taaki sab likha rahe.</li>
+<li><b>Aapka data aapke phone me</b> — ye page kuch bhi server par nahi bhejta.</li>
+<li><b>Galat lage to ruk jao</b> — koi dabav nahi, pehle socho, phir faisla karo.</li>
+</ol>
+</section>
+</main>
+<footer>Mahesh Kumar • Robertsganj, Sonbhadra • WhatsApp: 8543083014</footer>
+<script>
+var jawabData={
+shaadi:"Shaadi, hotel, tent, halwai, DJ, photo, car — sab ek jagah se tay ho sakta hai.\nRate pehle likhit me, token ke baad hi kaam pakka.\nPoori list: https://abcd842323-spec.github.io/local-seva/",
+yojna:"16 sarkari yojna ki jaankari awaaz ke saath milti hai — Kamal Yojna, PM Kisan, Ayushman aur bhi.\nForm aap khud sarkari site par bharenge, bot sirf raasta dikhayega.\nYahan dekho: https://abcd842323-spec.github.io/yojna-sahayak/",
+form:"Form bharne me madad ₹50–₹200 me milti hai, saath baith kar.\nOTP aur final Submit aap khud karenge — ye suraksha ke liye hai.\nTaiyaari yahan karo: https://abcd842323-spec.github.io/form-helper/",
+dukaan:"Dukaan ko Google par lana ₹999 se, pura online setup combo ₹4,999 se.\n50% advance kaam tay hone ke baad, baaki kaam pura hone par.\nPehle muft jaanch: https://abcd842323-spec.github.io/gbp-audit/",
+rate:"Google profile ₹999 se • Combo setup ₹4,999 se • Form madad ₹50–₹200\nShaadi/hotel ka rate kaam dekh kar likhit me tay hoga.\nKoi chhupa kharcha nahi, pehle rate, phir kaam.",
+suraksha:"Yaad rakho:\n1) OTP kisi ko mat do.\n2) Document ki photo kisi bot ko mat bhejo.\n3) Paisa mangne wala pehle likhit rate de.\n4) Guarantee bolne wala jhooth bol raha hai."
+};
+function addMsg(text,cls){var d=document.createElement('div');d.className='msg '+cls;d.textContent=text;document.getElementById('chat').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});}
+function jawab(key){addMsg(jawabData[key],'bot');}
+addMsg("Namaste 🙏 Main Mahesh Kumar ka Safe Bot hoon.\nNeeche button dabao, sahi jaankari milegi.\nMain OTP, password ya document kabhi nahi mangunga.",'bot');
+</script>
+</body>
+</html>
