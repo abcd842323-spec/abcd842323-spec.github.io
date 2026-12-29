@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haziri App — QR Attendance | Mahesh Kumar</title>
+<meta name="description" content="Coaching, dukaan aur chhote business ke liye QR code haziri app. Staff QR scan kare, haziri phone me save.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f3f7ff;color:#14213d}
+header{background:linear-gradient(135deg,#14532d,#16a34a);color:#fff;padding:22px 16px;text-align:center}
+h1{margin:0;font-size:30px}header p{margin:6px 0 0;font-size:17px}
+main{max-width:640px;margin:auto;padding:14px}
+.card{background:#fff;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 4px 18px #0002}
+h2{margin:0 0 10px;font-size:22px}
+button{border:0;border-radius:14px;padding:16px 18px;font-size:19px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #0003;width:100%;margin:6px 0}
+button:active{transform:translateY(3px);box-shadow:none}
+.green{background:#16a34a;color:#fff}.blue{background:#2563eb;color:#fff}.orange{background:#f97316;color:#fff}.grey{background:#e5e7eb}
+input,select{width:100%;padding:15px;font-size:18px;border:2px solid #cbd5e1;border-radius:12px;margin:6px 0}
+.staff{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5e7eb;padding:10px 0;font-size:18px}
+.staff button{width:auto;padding:10px 14px;font-size:16px}
+#qrbox{text-align:center;padding:10px}#qrbox img,#qrbox canvas{margin:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{border-bottom:1px solid #e5e7eb;padding:9px 4px;text-align:left}
+.msg{font-size:19px;font-weight:700;text-align:center;padding:10px}
+.price{font-size:26px;font-weight:800;color:#14532d}
+a.wa{display:block;text-align:center;background:#25d366;color:#fff;text-decoration:none;font-size:20px;font-weight:800;padding:17px;border-radius:14px;box-shadow:0 4px 0 #128c4a}
+small{color:#475569}
+</style></head><body>
+<header><h1>✅ Haziri App</h1><p>QR scan karo, haziri lag gayi — register ki jhanjhat khatm</p></header>
+<main>
+<div class="card"><h2>📷 1. QR Scan karke Haziri lagao</h2>
+<div id="reader"></div>
+<button class="green" onclick="startScan()">📷 Camera kholo — QR Scan karo</button>
+<button class="grey" onclick="stopScan()">Camera band karo</button>
+<div class="msg" id="msg"></div>
+<small>Staff ka QR card camera ke saamne rakho. Haziri isi phone me save hoti hai, kahin bheji nahi jati.</small></div>
+
+<div class="card"><h2>👥 2. Staff / Student jodo</h2>
+<input id="name" placeholder="Naam likho (jaise: Rahul Kumar)">
+<input id="role" placeholder="Kaam / Class (jaise: Teacher, Class 10)">
+<button class="blue" onclick="addStaff()">➕ Jodo aur QR banao</button>
+<div id="qrbox"></div>
+<div id="staffList"></div></div>
+
+<div class="card"><h2>📋 3. Aaj ki Haziri Report</h2>
+<div id="report"></div>
+<button class="orange" onclick="downloadCSV()">⬇️ Report download karo (Excel/CSV)</button>
+<button class="grey" onclick="speakReport()">🔊 Report suno</button></div>
+
+<div class="card"><h2>🏪 Apni dukaan / coaching ke liye chahiye?</h2>
+<p class="price">Setup sirf ₹999</p>
+<p>Staff ke QR card, phone par haziri, roz ki report — sab taiyaar karke dunga. 50% advance, baaki kaam pura hone par. Koi jhoothi guarantee nahi, pehle demo dekho fir faisla karo.</p>
+<a class="wa" href="https://wa.me/918543083014?text=Namaste%2C%20mujhe%20Haziri%20App%20ka%20demo%20chahiye">💬 WhatsApp par baat karo (chat only)</a>
+<p><small>Mahesh Kumar • Robertsganj, Sonbhadra • Call nahi, sirf WhatsApp chat</small></p></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let staff=JSON.parse(localStorage.getItem('haziri_staff')||'[]');
+let att=JSON.parse(localStorage.getItem('haziri_att')||'[]');
+let scanner=null;
+function save(){localStorage.setItem('haziri_staff',JSON.stringify(staff));localStorage.setItem('haziri_att',JSON.stringify(att));}
+function today(){return new Date().toISOString().slice(0,10);}
+function render(){
+ $('staffList').innerHTML=staff.length?staff.map((s,i)=>`<div class="staff"><span><b>${s.name}</b><br><small>${s.role||''} • ${s.id}</small></span><span><button class="blue" onclick="showQR(${i})">QR dekho</button> <button class="grey" onclick="markManual(${i})">Hazir ✓</button></span></div>`).join(''):'<p>Abhi koi staff nahi joda. Upar naam likh kar jodo.</p>';
+ const t=att.filter(a=>a.date===today());
+ $('report').innerHTML=t.length?`<table><tr><th>Naam</th><th>Samay</th></tr>${t.map(a=>`<tr><td>${a.name}</td><td>${a.time}</td></tr>`).join('')}</table><p><b>Kul hazir aaj: ${t.length}</b></p>`:'<p>Aaj abhi koi haziri nahi lagi.</p>';
+}
+function addStaff(){
+ const name=$('name').value.trim();if(!name){alert('Pehle naam likho');return;}
+ const id='HZ-'+Date.now().toString(36).toUpperCase();
+ staff.push({id,name,role:$('role').value.trim()});save();$('name').value='';$('role').value='';
+ render();showQR(staff.length-1);
+}
+function showQR(i){
+ const s=staff[i];$('qrbox').innerHTML=`<h3>${s.name} ka QR card</h3><div id="qr"></div><p><b>${s.name}</b> • ${s.id}<br><small>Is QR ka screenshot le lo ya print karke staff ko de do</small></p>`;
+ new QRCode($('qr'),{text:'HAZIRI:'+s.id,width:220,height:220});
+ $('qrbox').scrollIntoView({behavior:'smooth'});
+}
+function mark(id){
+ const s=staff.find(x=>x.id===id);
+ if(!s){$('msg').textContent='❌ Ye QR is phone me registered nahi hai';return;}
+ if(att.some(a=>a.id===id&&a.date===today())){$('msg').textContent='⚠️ '+s.name+' ki haziri aaj pehle hi lag chuki hai';return;}
+ const time=new Date().toLocaleTimeString('hi-IN',{hour:'2-digit',minute:'2-digit'});
+ att.push({id,name:s.name,date:today(),time});save();render();
+ $('msg').textContent='✅ '+s.name+' — Haziri lag gayi! '+time;
+ speak(s.name+' ki haziri lag gayi');
+}
+function markManual(i){mark(staff[i].id);}
+async function startScan(){
+ try{
+  scanner=new Html5Qrcode('reader');
+  await scanner.start({facingMode:'environment'},{fps:10,qrbox:240},txt=>{
+    if(txt.startsWith('HAZIRI:')){mark(txt.slice(7));stopScan();}
+  },()=>{});
+ }catch(e){$('msg').textContent='Camera nahi khula. Browser me camera ki ijazat do, ya neeche Hazir button dabao.';}
+}
+async function stopScan(){if(scanner){try{await scanner.stop();}catch(e){}scanner=null;$('reader').innerHTML='';}}
+function downloadCSV(){
+ const rows=[['Naam','Tarikh','Samay'],...att.map(a=>[a.name,a.date,a.time])];
+ const csv=rows.map(r=>r.join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));
+ a.download='haziri-report.csv';a.click();
+}
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';speechSynthesis.speak(u);}catch(e){}}
+function speakReport(){
+ const t=att.filter(a=>a.date===today());
+ speak(t.length?('Aaj kul '+t.length+' hazir hain. '+t.map(a=>a.name).join(', ')):'Aaj abhi koi haziri nahi lagi');
+}
+render();
+</script></body></html>
