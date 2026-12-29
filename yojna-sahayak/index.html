@@ -86,7 +86,7 @@ function render(){
   <p><b>👤 Kisko milega:</b> ${esc(s.who)}</p>
   <p style="margin-top:8px"><b>📄 Documents ready rakho (hume mat bhejo):</b></p>
   <ul>${s.docs.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>
-  <p><b>👣 Form ke step:</b></p><ol>${s.steps.map(d=>`<li>${esc(d)}</li>`).join('')}</ol>
+  <p><b>👣 Form ke step:</b></p><ol>${(s.name.includes('Kamal')?KAMAL_STEPS:s.steps).map(d=>`<li>${esc(d)}</li>`).join('')}</ol>
   <div class="row"><a class="official" href="${s.link}" target="_blank" rel="noopener">🌐 Official site kholo</a>
   <button class="speak" onclick="speakScheme(${i})">🔊 Suno</button>
   <button class="copy" onclick="copyName(${i})">📋 Naam copy</button></div><button class="bigbtn mic" onclick="startForm(${i})">🎤 Bol ke form taiyaar karo</button></div>`;}).join('')
@@ -135,14 +135,58 @@ const FQS=[
  {k:'Bank khata',icon:'🏦',q:'Bank khata hai?',type:'opt',opts:['✅ Haan, hai','❌ Nahi hai']},
  {k:'Aadhaar',icon:'🪪',q:'Aadhaar card hai? Number mat bolo, sirf haan ya na',type:'opt',opts:['✅ Haan, hai','❌ Nahi hai']}
 ];
+
+// CM Kamal exact form (Ram screenshot 29 Dec 2026)
+const KAMAL_FQS=[
+ {k:'Naam (Aadhaar anusar)',icon:'👤',q:'Aadhaar card par jo naam hai, wahi pura naam bolo',type:'voice'},
+ {k:'Kshetra',icon:'🏠',q:'Aap gaon me rehti hain ya shahar me?',type:'opt',opts:['🌾 Gramin (gaon)','🏙️ Shahri (shahar)']},
+ {k:'Janpad',icon:'📍',q:'Janpad ka naam bolo, jaise Sonbhadra',type:'voice'},
+ {k:'Tehsil',icon:'📍',q:'Tehsil ka naam bolo, jaise Robertsganj',type:'voice'},
+ {k:'Block',icon:'📍',q:'Block ka naam bolo',type:'voice'},
+ {k:'Gram Panchayat / Gram',icon:'🏡',q:'Gram Panchayat ya gaon ka naam bolo',type:'voice'},
+ {k:'Vaivahik sthiti',icon:'💍',q:'Vaivahik sthiti chuno',type:'opt',opts:['💍 Vivahit','👧 Avivaahit','↩️ Talaakshuda','👩 Vidhwa']},
+ {k:'Varg',icon:'🪪',q:'Apna varg chuno. Iske liye koi praman patra upload nahi karna hai',type:'opt',opts:['Samanya varg','Anya Pichhda Varg (OBC)','Anusuchit Jati (SC)','Anusuchit Janjati (ST)','Aarthik roop se kamzor varg (EWS)']},
+ {k:'Sector (kaam ka kshetra)',icon:'🛠️',q:'Aap kis kaam me aage badhna chahti hain? Ek chuno',type:'opt',opts:['🧵 Silai / kadhai / boutique','🍲 Khana / mithaas / tiffin','🛒 Dukaan / kirana / bechna','🌾 Kheti / pashu / bagwani','💄 Beauty parlour / mehndi','🎨 Hastkala / ghar ka bana samaan','🤝 Seva / dusra kaam']},
+ {k:'Vyavasay',icon:'💼',q:'Us kaam ko apne shabdon me bolo, jaise ghar par silai ki dukaan',type:'voice'},
+ {k:'Voter ID (EPIC)',icon:'🗳️',q:'Voter ID card hai? Number mat bolo, sirf chuno',type:'opt',opts:['✅ EPIC number hai','📝 Form-6 panjikaran sankhya hai','❌ Dono nahi hain']},
+ {k:'Aadhaar registered mobile',icon:'📱',q:'Aadhaar se juda mobile number bolo. Yahi number form me do baar dalega. OTP isi par aayega, OTP kisi ko mat batana',type:'voice'},
+ {k:'Vaikalpik mobile',icon:'📞',q:'Dusra mobile number hai to bolo, nahi hai to Nahi bolo',type:'voice'}
+];
+const KAMAL_GHOSHNA=[
+ 'Main Uttar Pradesh ki niwasi hoon aur mera naam UP ki voter list me hai',
+ 'Main ya mere pati income tax nahi dete',
+ 'Main ya parivaar ka koi sadasya sarkari naukri me nahi hai',
+ 'Main samvida, outsourcing ya mandey par sarkari vibhag me kaam nahi karti',
+ 'Main ya mere pati chune hue pad par nahi hain (gram panchayat sadasya chhodkar)',
+ 'Mere parivaar ki kisi dusri mahila ne is yojna me aavedan nahi kiya hai',
+ 'Mere Aadhaar aur Voter ID ke naam me antar nahi hai, antar ho to Aadhaar wala naam sahi mana jaye',
+ 'Meri di hui saari jaankari sach hai, jhooth nikla to aavedan nirast ho sakta hai'
+];
+const KAMAL_STEPS=[
+ 'Assisted Filling ho to pehle form bharne wale sahayak ka Aadhaar, sahmati tick, captcha aur OTP sahayak khud karega. Khud bhar rahi ho to ye hissa chhod do. Aadhaar number bot ko mat bolo, bot save nahi karta',
+ 'Charan 1 Aadhaar pramanikaran: aavedika apna 12 ank ka Aadhaar khud dale, sahmati tick kare, jod-ghata wala captcha khud bhare, OTP bhejein dabaye aur OTP khud dale. OTP kisi ko mat batao',
+ 'Charan 2 Voter ID: EPIC number hai, Form-6 sankhya hai, ya dono nahi hain — sahi wala chuno',
+ 'Charan 3 Pata: Gramin ya Shahri chuno, fir Janpad, Tehsil, Block aur Gram Panchayat ya Gram chuno. Apni sheet se copy karke milao',
+ 'Vaivahik sthiti chuno: Vivahit, Avivaahit, Talaakshuda ya Vidhwa',
+ 'Varg chuno: Samanya, OBC, SC, ST ya EWS. Iske liye praman patra upload nahi karna hai',
+ 'Prastavit karya kshetra: pehle Sector chuno, fir uske hisab se Vyavasay chuno. Wahi kaam chuno jo sach me karna hai',
+ 'Charan 4 Sw-ghoshna: aatho baatein dhyan se suno. Sirf jo sach hai usi par tick karo. Jhoothi ghoshna par aavedan nirast ho sakta hai',
+ 'Naam Aadhaar card ke anusar Hindi ya Angrezi me dalo',
+ 'Aavedika ka Aadhaar registered mobile number dalo, fir wahi number dusri jagah fir se dalo. Dono number ek jaise hone chahiye. Form bharwane wale ya Jan Suvidha Kendra ka number mat dalo',
+ 'Vaikalpik dusra mobile hai to dono jagah wahi dalo, nahi hai to khali chhodo',
+ 'Captcha satyapan khud karo, fir Aavedan jama karein dabane se pehle pura form ek baar check karo',
+ 'Aavedan number likh kar rakho. Yojna milegi ya nahi sarkar tay karegi, koi guarantee nahi'
+];
+let fwQs=FQS;
+
 let fwScheme=null,fwI=0,fwData={},fwStep=0;
 function fwShow(html){document.getElementById('fwBody').innerHTML=html;}
-function startForm(i){fwScheme=SCHEMES[i];fwI=0;fwData={};
+function startForm(i){fwScheme=SCHEMES[i];fwI=0;fwData={};fwQs=fwScheme.name.includes('Kamal')?KAMAL_FQS:FQS;
  document.getElementById('formwiz').style.display='block';
  document.getElementById('formwiz').scrollIntoView({behavior:'smooth'});
  speak(fwScheme.name+" ka form taiyaar karte hain. Main sawal puchunga, aap bol kar jawab do. OTP aur Aadhaar number mat bolna.");
  setTimeout(fwAsk,1200);}
-function fwAsk(){const w=FQS[fwI];document.getElementById('fwIcon').textContent=w.icon;
+function fwAsk(){const w=fwQs[fwI];document.getElementById('fwIcon').textContent=w.icon;
  document.getElementById('fwQ').textContent=w.q;speak(w.q);
  if(w.type==='opt'){fwShow(w.opts.map(o=>`<button class="opt" onclick="fwConfirm('${o}')">${o}</button>`).join(''));}
  else{fwShow(`<button class="bigbtn mic" onclick="fwMic()">🎤 Dabao aur bolo</button>
@@ -153,12 +197,24 @@ function fwMic(){const SR=window.SpeechRecognition||window.webkitSpeechRecogniti
  r.onresult=e=>{fwConfirm(e.results[0][0].transcript);};
  r.onerror=()=>{speak('Awaaz samajh nahi aayi, fir dabao aur bolo.');fwAsk();};r.start();}
 function fwConfirm(v){v=(v||'').trim();if(!v){speak('Jawab khali hai, fir bolo.');return;}
- const w=FQS[fwI];document.getElementById('fwQ').textContent=w.k+': '+v;
+ const w=fwQs[fwI];document.getElementById('fwQ').textContent=w.k+': '+v;
  speak('Aapne bola: '+v+'. Sahi hai?');
  fwShow(`<button class="bigbtn startq" onclick="fwSave('${v.replace(/'/g,"\\'")}')">✅ Haan, sahi hai</button>
  <button class="bigbtn mic" onclick="fwAsk()">🔁 Galat hai, fir bolo</button>`);}
-function fwSave(v){fwData[FQS[fwI].k]=v;fwI++;
- if(fwI<FQS.length){fwAsk();return;}fwDocs();}
+function fwSave(v){fwData[fwQs[fwI].k]=v;fwI++;
+ if(fwI<fwQs.length){fwAsk();return;} if(fwScheme.name.includes('Kamal')){fwDeclare();}else{fwDocs();}}
+
+function fwDeclare(){document.getElementById('fwIcon').textContent='✋';
+ document.getElementById('fwQ').textContent='Charan 4 — Sw-ghoshna: sirf sach par tick karo';
+ speak('Charan 4 sw ghoshna. Aath baatein suno. Sirf jo sach hai usi par tick karo. Jhooth nikla to aavedan nirast ho sakta hai. '+KAMAL_GHOSHNA.join('. '));
+ fwShow(KAMAL_GHOSHNA.map((d,i)=>`<label class="docchk"><input type="checkbox" class="ghosh"> ${i+1}. ${esc(d)}</label>`).join('')+
+ `<button class="bigbtn listen" onclick="speak(KAMAL_GHOSHNA.join('. '))">🔊 Aatho baatein fir suno</button>
+ <div id="ghoshMsg" style="font-weight:700;color:#b91c1c;margin:8px"></div>
+ <button class="bigbtn startq" onclick="fwDeclareDone()">👉 Sab sach hai, aage badho</button>`);}
+function fwDeclareDone(){const n=document.querySelectorAll('.ghosh:checked').length;
+ if(n<8){document.getElementById('ghoshMsg').textContent='⚠️ Aatho par tick nahi hua ('+n+'/8). Jo baat sach nahi hai to form mat bharo, pehle jaankari pakki karo.';speak('Aatho par tick nahi hua. Jo baat sach nahi hai to form mat bharo.');return;}
+ fwData['Sw-ghoshna']='8/8 sach tick kiye';fwDocs();}
+
 function fwDocs(){document.getElementById('fwIcon').textContent='📄';
  document.getElementById('fwQ').textContent='Documents ready hain? Tick karo';
  speak('Ab documents dekho. Jo ready hai us par tick karo. Documents hume mat bhejo, apne paas rakho. '+fwScheme.docs.join(', '));
@@ -187,7 +243,7 @@ function fwSheet(){document.getElementById('fwIcon').textContent='✅';
  <a href="${fwScheme.link}" target="_blank" rel="noopener" style="text-decoration:none"><button class="bigbtn" style="background:#2563eb">🌐 Official site kholo — form khud submit karo</button></a>
  <button class="bigbtn listen" onclick="fwStep=0;fwGuide()">🔊 Step-by-step awaaz me suno</button>
  <div id="fwGuide"></div>`);}
-function fwGuide(){const st=fwScheme.steps;
+function fwGuide(){const st=fwScheme.name.includes('Kamal')?KAMAL_STEPS:fwScheme.steps;
  if(fwStep>=st.length){document.getElementById('fwGuide').innerHTML='<p style="font-size:18px;font-weight:700">✅ Saare step ho gaye. Form submit karne se pehle sab check kar lo.</p>';speak('Saare step ho gaye. Submit se pehle sab check kar lo.');return;}
  document.getElementById('fwGuide').innerHTML=`<p style="font-size:20px;font-weight:700;margin:10px 0">Step ${fwStep+1}: ${esc(st[fwStep])}</p>
  <button class="bigbtn startq" onclick="fwStep++;fwGuide()">👉 Ho gaya, agla step</button>`;
