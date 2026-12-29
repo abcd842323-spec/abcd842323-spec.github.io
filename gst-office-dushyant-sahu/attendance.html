@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Staff Haziri — Dushyant Sahu GST Office</title>
+<meta name="description" content="Dushyant Sahu GST Office, Raipur ke staff ki QR haziri. Sirf office ke liye, PIN lock ke saath.">
+<meta name="robots" content="noindex,nofollow">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f6fb;color:#17233b;line-height:1.5}
+header{background:linear-gradient(135deg,#0b2a5b,#1450a0);color:#fff;padding:24px 16px;text-align:center}
+h1{margin:0;font-size:28px}header p{margin:6px 0 0;font-size:16px;opacity:.92}
+main{max-width:640px;margin:auto;padding:14px 14px 40px}
+.card{background:#fff;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 4px 18px rgba(11,42,91,.10)}
+h2{margin:0 0 10px;font-size:21px;color:#0b2a5b}
+button{border:0;border-radius:14px;padding:16px 18px;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25);width:100%;margin:6px 0}
+button:active{transform:translateY(3px);box-shadow:none}
+.green{background:#1faa55;color:#fff}.blue{background:#1450a0;color:#fff}.orange{background:#f97316;color:#fff}.grey{background:#e5e7eb;color:#17233b}.red{background:#dc2626;color:#fff}
+input{width:100%;padding:15px;font-size:18px;border:2px solid #c6d4ee;border-radius:12px;margin:6px 0;background:#fff}
+.pinInput{text-align:center;font-size:30px;letter-spacing:10px;font-weight:800}
+.staff{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #e5e7eb;padding:10px 0;font-size:17px}
+.staff button{width:auto;padding:10px 12px;font-size:15px}
+#qrbox{text-align:center;padding:10px}#qrbox img,#qrbox canvas{margin:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{border-bottom:1px solid #e5e7eb;padding:9px 4px;text-align:left}
+.msg{font-size:19px;font-weight:800;text-align:center;padding:10px;min-height:28px}
+.warn{background:#fff7e0;border:1.5px solid #f5b301;border-radius:14px;padding:14px 16px;font-size:15.5px;margin:14px 0}
+small{color:#47536b}
+.hidden{display:none}
+a.back{display:block;text-align:center;color:#1450a0;font-weight:800;font-size:17px;margin:14px 0;text-decoration:none}
+footer{text-align:center;color:#64708a;font-size:13.5px;padding:10px 14px 30px}
+</style></head><body>
+<header><h1>✅ Staff Haziri</h1><p>Dushyant Sahu GST Office • Raipur, Chhattisgarh<br>Sirf office ke staff ke liye</p></header>
+<main>
+
+<!-- PIN LOCK -->
+<div class="card" id="lockCard">
+  <h2 id="lockTitle">🔒 PIN daalo</h2>
+  <p id="lockText">Haziri page kholne ke liye office ka PIN daalo.</p>
+  <input class="pinInput" id="pin1" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••">
+  <input class="pinInput hidden" id="pin2" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="PIN fir se daalo">
+  <button class="green" id="pinBtn" onclick="pinSubmit()">🔓 Khol do</button>
+  <div class="msg" id="pinMsg"></div>
+  <small>PIN isi phone/computer me surakshit (hash) roop me save hota hai, kahin bheja nahi jata. PIN bhool jao to is phone ka browser data saaf karne par naya PIN banana padega, aur purana haziri data bhi mit sakta hai — isliye PIN yaad rakho aur report samay-samay par download karte raho.</small>
+</div>
+
+<div id="app" class="hidden">
+<div class="warn">⚠️ <b>Zaroori baat:</b> Haziri ka data <b>sirf isi phone/computer me</b> save hota hai. Office me <b>ek hi phone/computer</b> par haziri lagao. Agar sab apne-apne phone me kholenge to har phone me <b>alag-alag data</b> hoga aur report ek jagah nahi milegi.</div>
+
+<div class="card"><h2>📷 1. QR Scan karke Haziri lagao</h2>
+<div id="reader"></div>
+<button class="green" onclick="startScan()">📷 Camera kholo — QR Scan karo</button>
+<button class="grey" onclick="stopScan()">Camera band karo</button>
+<div class="msg" id="msg"></div>
+<small>Staff ka QR card camera ke saamne rakho. Haziri isi phone me save hoti hai, kahin bheji nahi jati.</small></div>
+
+<div class="card"><h2>👥 2. Staff jodo</h2>
+<input id="name" placeholder="Staff ka naam (jaise: Rahul Kumar)">
+<input id="role" placeholder="Kaam / Pad (jaise: Accountant, Operator)">
+<button class="blue" onclick="addStaff()">➕ Jodo aur QR banao</button>
+<div id="qrbox"></div>
+<div id="staffList"></div></div>
+
+<div class="card"><h2>📋 3. Aaj ki Haziri Report</h2>
+<div id="report"></div>
+<button class="orange" onclick="downloadCSV()">⬇️ Puri Report download karo (Excel/CSV)</button>
+<button class="grey" onclick="speakReport()">🔊 Aaj ki report suno</button></div>
+
+<div class="card"><h2>⚙️ 4. PIN badlo / Band karo</h2>
+<button class="grey" onclick="changePin()">🔑 PIN badlo</button>
+<button class="red" onclick="lockNow()">🔒 Page band karo (Lock)</button></div>
+
+<a class="back" href="./">⬅️ GST Office ki main website par wapas</a>
+</div>
+</main>
+<footer>© Dushyant Sahu GST Office • Owner: Dushyant Sahu<br><small>Website banayi: Mahesh Kumar</small></footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let staff=[];let att=[];
+try{staff=JSON.parse(localStorage.getItem('gst_staff')||'[]');}catch(e){staff=[];}
+try{att=JSON.parse(localStorage.getItem('gst_att')||'[]');}catch(e){att=[];}
+let scanner=null;
+let pinMode='unlock'; // unlock | set | change
+
+async function hashPin(pin){
+  const data=new TextEncoder().encode('gst-office-haziri:'+pin);
+  const buf=await crypto.subtle.digest('SHA-256',data);
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function savedPinHash(){return localStorage.getItem('gst_pin_hash')||'';}
+function showLock(mode){
+  pinMode=mode;
+  $('app').classList.add('hidden');
+  $('lockCard').classList.remove('hidden');
+  $('pin1').value='';$('pin2').value='';$('pinMsg').textContent='';
+  if(mode==='set'){
+    $('lockTitle').textContent='🔒 Pehli baar — PIN banao';
+    $('lockText').textContent='Ye page sirf office ke liye hai. 4 se 8 ank ka PIN banao jo sirf office walo ko pata ho. Agli baar yahi PIN lagega.';
+    $('pin2').classList.remove('hidden');
+    $('pinBtn').textContent='✅ PIN banao aur khol do';
+  }else if(mode==='change'){
+    $('lockTitle').textContent='🔑 Naya PIN banao';
+    $('lockText').textContent='4 se 8 ank ka naya PIN daalo, fir wahi PIN dobara daalo.';
+    $('pin2').classList.remove('hidden');
+    $('pinBtn').textContent='✅ Naya PIN save karo';
+  }else{
+    $('lockTitle').textContent='🔒 PIN daalo';
+    $('lockText').textContent='Haziri page kholne ke liye office ka PIN daalo.';
+    $('pin2').classList.add('hidden');
+    $('pinBtn').textContent='🔓 Khol do';
+  }
+  setTimeout(()=>$('pin1').focus(),100);
+}
+async function pinSubmit(){
+  const p1=$('pin1').value.trim();
+  if(!/^\d{4,8}$/.test(p1)){$('pinMsg').textContent='❌ PIN 4 se 8 ank ka hona chahiye, sirf number.';return;}
+  if(pinMode==='set'||pinMode==='change'){
+    if(p1!==$('pin2').value.trim()){$('pinMsg').textContent='❌ Dono PIN ek jaise nahi hain. Fir se daalo.';return;}
+    localStorage.setItem('gst_pin_hash',await hashPin(p1));
+    unlock();
+    $('msg').textContent='✅ PIN ban gaya. Haziri shuru karo.';
+    return;
+  }
+  if(await hashPin(p1)===savedPinHash()){unlock();}
+  else{$('pinMsg').textContent='❌ Galat PIN. Fir se koshish karo.';$('pin1').value='';}
+}
+function unlock(){
+  sessionStorage.setItem('gst_haziri_open','1');
+  $('lockCard').classList.add('hidden');
+  $('app').classList.remove('hidden');
+  render();
+}
+function lockNow(){stopScan();sessionStorage.removeItem('gst_haziri_open');showLock('unlock');}
+function changePin(){stopScan();showLock('change');}
+$('pin1').addEventListener('keydown',e=>{if(e.key==='Enter')pinSubmit();});
+$('pin2').addEventListener('keydown',e=>{if(e.key==='Enter')pinSubmit();});
+
+function save(){localStorage.setItem('gst_staff',JSON.stringify(staff));localStorage.setItem('gst_att',JSON.stringify(att));}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function render(){
+ $('staffList').innerHTML=staff.length?staff.map((s,i)=>`<div class="staff"><span><b>${esc(s.name)}</b><br><small>${esc(s.role||'')} • ${esc(s.id)}</small></span><span><button class="blue" onclick="showQR(${i})">QR dekho</button> <button class="green" onclick="markManual(${i})">Hazir ✓</button></span></div>`).join(''):'<p>Abhi koi staff nahi joda. Upar naam likh kar jodo.</p>';
+ const t=att.filter(a=>a.date===today());
+ $('report').innerHTML=t.length?`<table><tr><th>Naam</th><th>Samay</th></tr>${t.map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.time)}</td></tr>`).join('')}</table><p><b>Kul hazir aaj: ${t.length} / ${staff.length} staff</b></p>`:'<p>Aaj abhi koi haziri nahi lagi.</p>';
+}
+function addStaff(){
+ const name=$('name').value.trim();if(!name){alert('Pehle staff ka naam likho');return;}
+ const id='GST-'+Date.now().toString(36).toUpperCase();
+ staff.push({id,name,role:$('role').value.trim()});save();$('name').value='';$('role').value='';
+ render();showQR(staff.length-1);
+}
+function showQR(i){
+ const s=staff[i];
+ $('qrbox').innerHTML=`<h3>${esc(s.name)} ka QR card</h3><div id="qr"></div><p><b>${esc(s.name)}</b> • ${esc(s.id)}<br><small>Is QR ka screenshot le lo ya print karke staff ko de do. Roz yahi QR scan hoga.</small></p>`;
+ new QRCode($('qr'),{text:'GSTHAZIRI:'+s.id,width:220,height:220});
+ $('qrbox').scrollIntoView({behavior:'smooth'});
+}
+function mark(id){
+ const s=staff.find(x=>x.id===id);
+ if(!s){$('msg').textContent='❌ Ye QR is phone me registered nahi hai';speak('Ye QR registered nahi hai');return;}
+ if(att.some(a=>a.id===id&&a.date===today())){$('msg').textContent='⚠️ '+s.name+' ki haziri aaj pehle hi lag chuki hai';return;}
+ const time=new Date().toLocaleTimeString('hi-IN',{hour:'2-digit',minute:'2-digit'});
+ att.push({id,name:s.name,date:today(),time});save();render();
+ $('msg').textContent='✅ '+s.name+' — Haziri lag gayi! '+time;
+ speak(s.name+' ki haziri lag gayi');
+}
+function markManual(i){mark(staff[i].id);}
+async function startScan(){
+ try{
+  scanner=new Html5Qrcode('reader');
+  await scanner.start({facingMode:'environment'},{fps:10,qrbox:240},txt=>{
+    if(txt.startsWith('GSTHAZIRI:')){mark(txt.slice(10));stopScan();}
+  },()=>{});
+ }catch(e){$('msg').textContent='Camera nahi khula. Browser me camera ki ijazat do, ya neeche Hazir button dabao.';}
+}
+async function stopScan(){if(scanner){try{await scanner.stop();}catch(e){}scanner=null;$('reader').innerHTML='';}}
+function downloadCSV(){
+ const rows=[['Naam','Tarikh','Samay'],...att.map(a=>[a.name,a.date,a.time])];
+ const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));
+ a.download='gst-office-haziri-report.csv';a.click();
+}
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';speechSynthesis.speak(u);}catch(e){}}
+function speakReport(){
+ const t=att.filter(a=>a.date===today());
+ speak(t.length?('Aaj kul '+t.length+' staff hazir hain. '+t.map(a=>a.name).join(', ')):'Aaj abhi koi haziri nahi lagi');
+}
+if(!savedPinHash()){showLock('set');}
+else if(sessionStorage.getItem('gst_haziri_open')==='1'){unlock();}
+else{showLock('unlock');}
+</script></body></html>
