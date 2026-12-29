@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Sahayak — e-Aadhaar / e-PAN khud download karo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f4f7fb;color:#14213d}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:8px 0 4px}.sub{color:#445;margin:0 0 14px}
+.warn{background:#fff3cd;border:2px solid #e0a800;border-radius:14px;padding:14px;font-size:17px;line-height:1.5;margin-bottom:14px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+h2{margin:0 0 10px;font-size:21px}
+ol{font-size:17px;line-height:1.65;padding-left:22px;margin:8px 0}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;cursor:pointer;
+ padding:16px;border-radius:14px;font-size:19px;font-weight:700;margin-top:10px;
+ box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.green{background:#1a9e4b;color:#fff}.blue{background:#1565c0;color:#fff}.grey{background:#e8edf5;color:#14213d}
+.foot{text-align:center;color:#667;font-size:14px;padding:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📄 Document Sahayak</h1>
+<p class="sub">e-Aadhaar aur e-PAN <b>khud</b> download karo — bot sirf rasta batayega, aapka number/OTP kabhi nahi mangega.</p>
+
+<div class="warn">⚠️ <b>Zaroori baat:</b> Aadhaar number, OTP aur document ki PDF <b>kisi ko mat do</b> — bot ko bhi nahi, WhatsApp par bhi nahi. OTP dene se aapka bank khata loot sakta hai. Download hamesha sirf official sarkari site se karo.</div>
+
+<div class="card">
+<h2>🪪 e-Aadhaar download</h2>
+<ol>
+<li>Neeche wala button dabao, official UIDAI site khulegi.</li>
+<li>Apna Aadhaar number <b>khud</b> dalo.</li>
+<li>Captcha khud bharo, "Send OTP" dabao.</li>
+<li>Phone par aaya OTP <b>khud</b> dalo — kisi ko mat batao.</li>
+<li>e-Aadhaar PDF download ho jayegi. PDF ka password aapke naam ke pehle 4 akshar (bade) + janm saal hota hai.</li>
+</ol>
+<a class="btn green" href="https://eaadhaar.uidai.gov.in/" target="_blank" rel="noopener">Official UIDAI site kholo</a>
+<button class="btn grey" onclick="bolo('aadhaar')">🔊 Ye steps suno</button>
+</div>
+
+<div class="card">
+<h2>💳 e-PAN download</h2>
+<ol>
+<li>Neeche wala button dabao, Income Tax ki official site khulegi.</li>
+<li>"Instant e-PAN" me apna Aadhaar number <b>khud</b> dalo.</li>
+<li>OTP <b>khud</b> dalo — kisi ko mat batao.</li>
+<li>e-PAN PDF download ho jayegi, bilkul free.</li>
+</ol>
+<a class="btn blue" href="https://www.incometax.gov.in/iec/foportal/" target="_blank" rel="noopener">Official Income Tax site kholo</a>
+<button class="btn grey" onclick="bolo('pan')">🔊 Ye steps suno</button>
+</div>
+
+<div class="card">
+<h2>🛡️ Suraksha ke 4 niyam</h2>
+<ol>
+<li>OTP sirf aap daloge, koi bot ya aadmi nahi.</li>
+<li>Aadhaar/PAN ki PDF WhatsApp par kisi ko mat bhejo.</li>
+<li>Download ke liye paisa mange to wo fraud hai — ye dono free hain.</li>
+<li>Site ka naam check karo: uidai.gov.in aur incometax.gov.in hi asli hain.</li>
+</ol>
+<button class="btn grey" onclick="bolo('suraksha')">🔊 Suraksha suno</button>
+</div>
+
+<div class="foot">Mahesh Kumar • Form bharne me madad chahiye to WhatsApp par chat karo: 8543083014 (call nahi, sirf chat)</div>
+</div>
+<script>
+var text={
+aadhaar:"e Aadhaar download. Pehle official UIDAI site kholo. Apna Aadhaar number khud dalo. Captcha khud bharo. Phone par aaya OTP khud dalo, kisi ko mat batao. PDF download ho jayegi.",
+pan:"e PAN download. Income Tax ki official site kholo. Instant e PAN me Aadhaar number khud dalo. OTP khud dalo, kisi ko mat batao. e PAN PDF free download ho jayegi.",
+suraksha:"Suraksha ke chaar niyam. OTP sirf aap daloge. Aadhaar ya PAN ki PDF WhatsApp par kisi ko mat bhejo. Paisa mange to fraud hai. Sirf uidai dot gov dot in aur incometax dot gov dot in asli site hain."
+};
+function bolo(k){
+  try{
+    var u=new SpeechSynthesisUtterance(text[k]);
+    u.lang="hi-IN";u.rate=0.95;
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+  }catch(e){alert("Awaaz is phone me nahi chali. Steps padh kar karo.");}
+}
+</script>
+</body>
+</html>
